@@ -1,0 +1,3034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uphaar &amp; Co. — Bespoke Luxury &amp; Custom Photo Gift Hampers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              DEFAULT: '#1C1917',
+              soft: '#292524'
+            },
+            maroon: {
+              DEFAULT: '#5C1A24',
+              dark: '#3D1017',
+              light: '#7A2532'
+            },
+            gold: {
+              DEFAULT: '#B48A3E',
+              light: '#E6C88B',
+              dark: '#8E6926'
+            },
+            ivory: {
+              DEFAULT: '#FAF7F2',
+              soft: '#F2ECE2'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF7F2;
+      color: #1C1917;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Invisible 120x120px bottom-right secret Admin trigger (3 rapid taps within 1.5s) */
+    #secretCornerTrigger {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      width: 120px;
+      height: 120px;
+      z-index: 9990;
+      background: transparent;
+      border: none;
+      outline: none;
+      cursor: default;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #footerCopyrightTrigger {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-espresso antialiased selection:bg-maroon selection:text-gold-light">
+
+  <!-- ===================================================================== -->
+  <!-- STOREFRONT WRAPPER (Hidden when Admin Login opens so touches unblock) -->
+  <!-- ===================================================================== -->
+  <div id="storefrontWrapper">
+    <!-- Top Announcement Banner (Editable from Admin) -->
+    <div id="storeAnnouncementBar" class="bg-espresso text-gold-light text-xs font-semibold text-center py-2 px-3 tracking-wide">
+      Complimentary Express Gift Delivery above &#8377;1,499 &bull; Use Code <span class="bg-gold/25 text-white px-2 py-0.5 rounded font-bold">GIFT10</span> for 10% OFF
+    </div>
+
+    <!-- Storefront Sticky Header (Strictly Zero Admin Buttons/Links) -->
+    <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-[#E5DDD0] shadow-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <a href="#top" class="flex items-center gap-3 shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-maroon to-maroon-light text-gold-light flex items-center justify-center text-xl shadow-md border border-gold/40">
+            &#127873;
+          </div>
+          <div>
+            <span class="font-serif text-2xl font-bold text-maroon leading-none block">Uphaar &amp; Co.</span>
+            <span id="headerTaglineText" class="text-[10px] font-bold tracking-[0.18em] uppercase text-gold-dark block mt-0.5">Bespoke Luxury Gifting</span>
+          </div>
+        </a>
+
+        <!-- Desktop Search -->
+        <div class="hidden md:block flex-1 max-w-md mx-4">
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-stone-400">&#128269;</span>
+            <input type="search" id="headerSearchInput" oninput="syncStoreSearch(this.value)"
+                   placeholder="Search photo hampers, brass trunks, chocolates..."
+                   class="w-full pl-9 pr-4 py-2 rounded-full bg-white border border-[#DFD5C5] text-xs sm:text-sm focus:outline-none focus:border-maroon transition" />
+          </div>
+        </div>
+
+        <!-- Customer Navigation Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="#photoHampersSection" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-extrabold bg-gold/20 text-maroon border border-gold/40 hover:bg-gold/30 transition">
+            <span>&#128247; Photo Hampers</span>
+          </a>
+
+          <button type="button" onclick="openTrackOrderModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-espresso border border-[#DFD5C5] hover:border-maroon transition shadow-xs">
+            <span>Track Order</span>
+            <span id="headerOrderCountBadge" class="bg-ivory-soft text-maroon text-[11px] font-extrabold min-w-5 h-5 px-1.5 rounded-full inline-flex items-center justify-center">0</span>
+          </button>
+
+          <button type="button" onclick="toggleCartDrawer(true)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-maroon text-white hover:bg-maroon-light transition shadow-md">
+            <span>Gift Bag</span>
+            <span id="headerCartBadge" class="bg-gold text-espresso text-xs font-extrabold min-w-5 h-5 px-1.5 rounded-full inline-flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Luxury Hero Section (Dynamically Synced with Admin Featured Spotlight Hamper) -->
+    <section id="top" class="relative overflow-hidden bg-gradient-to-br from-espresso via-maroon-dark to-maroon text-white py-12 sm:py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs font-bold tracking-wide">
+            <span>&#10024; Handcrafted Keepsakes &bull; Custom Photo Framing &bull; Express Pan-India</span>
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+            Timeless Gift Trunks &amp; <span class="text-gold-light italic">Custom Photo</span> Hampers
+          </h1>
+          <p class="text-white/85 text-sm sm:text-base max-w-xl leading-relaxed">
+            Every Uphaar &amp; Co. hamper is curated with artisanal delicacies, solid brass keepsakes, and personalized photo frames wrapped in signature satin ribbons.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#photoHampersSection" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-gold to-gold-light text-espresso font-extrabold text-sm shadow-lg hover:brightness-105 transition">
+              &#128247; Create Photo Hamper &rarr;
+            </a>
+            <a href="#catalogSection" class="px-5 py-3.5 rounded-2xl bg-white/15 border border-gold/50 text-gold-light font-bold text-sm hover:bg-white/20 transition">
+              Explore Curated Hampers
+            </a>
+          </div>
+        </div>
+
+        <!-- Featured Spotlight Card (Controlled by Admin 'Featured Hero Spotlight' toggle) -->
+        <div class="lg:col-span-5" id="heroSpotlightCard"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DEDICATED CUSTOM PHOTO FRAME HAMPERS SECTION                          -->
+    <!-- ===================================================================== -->
+    <section id="photoHampersSection" class="bg-gradient-to-b from-ivory-soft to-ivory border-b border-[#E5DDD0] py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-maroon text-gold-light text-[11px] font-extrabold uppercase tracking-widest mb-2">
+              &#128247; Personalized Keepsake Studio
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">Custom Photo Frame Hampers</h2>
+            <p class="text-xs sm:text-sm text-stone-600 mt-1 max-w-2xl">
+              Upload your favourite memory, pick your frame finish (Gold Brass, Royal Walnut, or Ivory Pearl), preview it live, and add a personal gift note.
+            </p>
+          </div>
+          <a href="#catalogSection" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-white text-maroon border border-[#DFD5C5] text-xs font-extrabold hover:border-maroon transition shadow-xs">
+            View All Curated Hampers &darr;
+          </a>
+        </div>
+
+        <div id="photoHamperGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Category Filter & Mobile Search Bar -->
+    <section class="bg-white border-b border-[#E5DDD0] py-3.5 sticky top-[68px] z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0"></div>
+
+        <div class="relative md:hidden">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-stone-400">&#128269;</span>
+          <input type="search" id="mobileSearchInput" oninput="syncStoreSearch(this.value)"
+                 placeholder="Search hampers..."
+                 class="w-full pl-9 pr-4 py-2 rounded-full bg-ivory border border-[#DFD5C5] text-xs focus:outline-none focus:border-maroon focus:bg-white transition" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Curated Gift Hampers Catalogue -->
+    <main id="catalogSection" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gold-dark block mb-1">Signature Luxury Trunks</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">Curated Gift Hampers</h2>
+        </div>
+        <span id="storeCatalogCountLabel" class="text-xs font-bold text-stone-500">Showing curated hampers</span>
+      </div>
+
+      <div id="storeProductGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+      <div id="emptyStoreBox" class="hidden text-center py-14 px-6 bg-white rounded-3xl border border-[#E5DDD0] mt-4">
+        <h3 class="font-serif text-2xl font-bold text-maroon">No hampers match your search</h3>
+        <p class="text-sm text-stone-500 mt-1 mb-4">Clear your search query or switch back to All Hampers.</p>
+        <button type="button" onclick="resetStoreFilters()" class="px-5 py-2.5 rounded-xl bg-maroon text-white text-xs font-bold hover:bg-maroon-light transition">
+          Show All Hampers
+        </button>
+      </div>
+    </main>
+
+    <!-- Editable Customer Support Card Section -->
+    <section id="supportSection" class="max-w-7xl mx-auto px-4 sm:px-6 pb-14 sm:pb-20">
+      <div class="bg-white rounded-3xl border border-[#E5DDD0] shadow-md p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-2.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Concierge &amp; Custom Gifting Helpdesk
+          </span>
+          <h2 id="storeSupportTitle" class="font-serif text-2xl sm:text-4xl font-bold text-espresso">
+            Need Help With Photo Hampers or Custom Orders?
+          </h2>
+          <p id="storeSupportSubtitle" class="text-sm text-stone-600 leading-relaxed">
+            Our gifting stylists are available Mon–Sat, 10:00 AM – 8:00 PM IST for photo frame previews, bulk festive trunks, and delivery assistance.
+          </p>
+          <div class="pt-1 flex flex-wrap gap-4 text-xs font-semibold text-stone-700">
+            <span>WhatsApp: <strong id="storeSupportWhatsappText" class="text-maroon">+91 98765 43210</strong></span>
+            <span>Call: <strong id="storeSupportPhoneText" class="text-maroon">+91 98765 43210</strong></span>
+            <span>Email: <strong id="storeSupportEmailText" class="text-maroon">care@uphaarandco.in</strong></span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <a id="storeWhatsappLink" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer"
+             class="w-full py-3.5 px-5 rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-md transition">
+            <span>&#128172; Chat on WhatsApp</span>
+          </a>
+          <div class="grid grid-cols-2 gap-3">
+            <a id="storeCallLink" href="tel:+919876543210"
+               class="py-3 px-4 rounded-2xl bg-ivory hover:bg-ivory-soft text-espresso border border-[#DFD5C5] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+              <span>&#128222; Call Support</span>
+            </a>
+            <a id="storeEmailLink" href="mailto:care@uphaarandco.in"
+               class="py-3 px-4 rounded-2xl bg-ivory hover:bg-ivory-soft text-espresso border border-[#DFD5C5] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+              <span>&#9993; Email Support</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Storefront Footer (Zero Admin Links — Copyright Text Has 3-Tap Trigger) -->
+    <footer class="bg-espresso text-white/80 py-10 text-xs sm:text-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div id="footerCopyrightTrigger" class="cursor-default">
+          <span class="font-serif text-xl font-bold text-white">Uphaar &amp; Co.</span>
+          <span class="block text-xs text-white/60 mt-0.5">&copy; 2026 Uphaar &amp; Co. Luxury &amp; Photo Gift Hampers. All rights reserved.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 text-xs font-semibold text-gold-light">
+          <a href="#photoHampersSection" class="hover:underline">Photo Hampers</a>
+          <a href="#catalogSection" class="hover:underline">Curated Hampers</a>
+          <button type="button" onclick="openTrackOrderModal()" class="hover:underline">Track Order</button>
+          <a href="#supportSection" class="hover:underline">Support</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Invisible Bottom-Right 120x120px Secret Trigger (3 Rapid Taps Opens Admin Studio) -->
+    <div id="secretCornerTrigger" role="presentation" aria-hidden="true"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PRODUCT DETAIL & INSIDE-ITEMS VIEWER MODAL                            -->
+  <!-- ===================================================================== -->
+  <div id="productDetailModal" onclick="backdropClose(event, 'productDetailModal')" class="hidden fixed inset-0 bg-black/70 z-50 items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#E5DDD0]">
+      <div class="bg-espresso text-white px-5 py-4 flex items-center justify-between sticky top-0 z-10">
+        <div>
+          <span id="detailCatBadge" class="text-[10px] font-bold uppercase tracking-widest text-gold-light block">Curated Trunk</span>
+          <h3 id="detailTitle" class="font-serif text-xl sm:text-2xl font-bold">Hamper Details</h3>
+        </div>
+        <button type="button" onclick="closeModal('productDetailModal')" class="text-2xl leading-none px-2">&times;</button>
+      </div>
+      <div id="productDetailBody" class="p-5 sm:p-6 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOM PHOTO FRAME HAMPER MODAL (Upload Photo + Frame Finish + Note)  -->
+  <!-- ===================================================================== -->
+  <div id="photoCustomizerModal" onclick="backdropClose(event, 'photoCustomizerModal')" class="hidden fixed inset-0 bg-black/70 z-50 items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#E5DDD0]">
+      <div class="bg-maroon text-white px-5 py-4 flex items-center justify-between sticky top-0 z-10">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-gold-light block">&#128247; Personalize Your Photo Frame Hamper</span>
+          <h3 id="photoModalProductTitle" class="font-serif text-xl sm:text-2xl font-bold">Upload Photo for Frame</h3>
+        </div>
+        <button type="button" onclick="closeModal('photoCustomizerModal')" class="text-2xl leading-none px-2">&times;</button>
+      </div>
+
+      <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <!-- Live Framed Preview -->
+        <div class="md:col-span-6">
+          <div class="bg-gradient-to-br from-espresso to-maroon p-5 rounded-3xl border border-gold/40 shadow-xl text-center">
+            <span id="photoFrameBadgeText" class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-gold-light block mb-3">Live Gold Brass Frame Preview</span>
+            <div id="photoFrameOuterBorder" class="mx-auto w-52 h-60 rounded-2xl p-2.5 bg-gradient-to-br from-gold-light via-gold to-gold-dark shadow-2xl transition-all">
+              <div class="w-full h-full rounded-xl bg-ivory overflow-hidden relative flex items-center justify-center border border-maroon/20">
+                <img id="photoLivePreviewImg" src="" alt="Your Uploaded Memory" class="hidden w-full h-full object-cover" />
+                <div id="photoLivePlaceholder" class="p-4 text-center text-maroon/70">
+                  <div class="text-3xl mb-1">&#128247;</div>
+                  <p class="text-xs font-bold">Your Photo Appears Here</p>
+                  <p class="text-[10px] text-stone-500 mt-1">Archival print mounted inside frame</p>
+                </div>
+              </div>
+            </div>
+            <p id="photoLiveCaptionPreview" class="font-serif italic text-gold-light text-xs mt-3 min-h-4">
+              "With Warmest Wishes"
+            </p>
+          </div>
+        </div>
+
+        <!-- Upload Controls -->
+        <div class="md:col-span-6 space-y-3.5">
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-espresso mb-1.5">
+              1. Upload Your Photo *
+            </label>
+            <label class="flex flex-col items-center justify-center w-full p-3.5 rounded-2xl border-2 border-dashed border-gold bg-ivory hover:bg-ivory-soft cursor-pointer transition text-center">
+              <span class="text-xl mb-1">&#128228;</span>
+              <span id="photoFileLabel" class="text-xs font-extrabold text-maroon">Tap to Choose Photo from Phone / PC</span>
+              <span class="text-[11px] text-stone-500 mt-0.5">JPG, PNG or WEBP supported</span>
+              <input type="file" id="customerPhotoInput" accept="image/*" onchange="handleCustomerPhotoUpload(event)" class="hidden" />
+            </label>
+            <p id="photoRequiredError" class="hidden text-xs font-bold text-red-600 mt-1.5">Please upload a photo before adding this hamper to your bag.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-espresso mb-1.5">
+              2. Select Frame Finish &amp; Occasion
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="customerFrameFinish" onchange="updatePhotoFrameFinish(this.value)" class="px-3 py-2 rounded-xl bg-ivory border border-[#DFD5C5] text-xs font-bold text-espresso focus:outline-none">
+                <option value="Gold Brass">Gold Brass</option>
+                <option value="Royal Walnut">Royal Walnut</option>
+                <option value="Ivory Pearl">Ivory Pearl</option>
+              </select>
+              <select id="customerPhotoOccasion" class="px-3 py-2 rounded-xl bg-ivory border border-[#DFD5C5] text-xs font-bold text-espresso focus:outline-none">
+                <option value="Anniversary">Anniversary</option>
+                <option value="Birthday">Birthday</option>
+                <option value="Wedding">Wedding</option>
+                <option value="Festive / Family">Festive / Family</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-espresso mb-1.5">
+              3. Custom Gift Note / Frame Caption
+            </label>
+            <textarea id="customerPhotoCaption" rows="2" maxlength="120" oninput="updatePhotoCaptionLive(this.value)"
+                      placeholder="e.g. Happy Anniversary Mom & Dad! Love, Aarav"
+                      class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-[#DFD5C5] text-sm focus:outline-none focus:border-maroon focus:bg-white"></textarea>
+          </div>
+
+          <div class="pt-2 border-t border-[#E5DDD0] flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] text-stone-500 block">Hamper + Framed Print</span>
+              <strong id="photoModalPrice" class="font-serif text-2xl font-bold text-maroon">&#8377;2,199</strong>
+            </div>
+            <button type="button" onclick="confirmPhotoHamperToCart()" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-gold to-gold-light text-espresso font-extrabold text-xs sm:text-sm shadow-md hover:brightness-105 transition">
+              Add Photo Hamper &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER SHOPPING CART DRAWER                                       -->
+  <!-- ===================================================================== -->
+  <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="hidden fixed inset-0 bg-black/55 z-50"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-ivory z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="bg-espresso text-white px-5 py-4 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-2xl font-bold">Your Gift Bag</h3>
+        <span id="drawerItemCount" class="text-xs text-gold-light">0 items</span>
+      </div>
+      <button type="button" onclick="toggleCartDrawer(false)" class="text-2xl leading-none px-2 py-1 hover:text-gold-light">&times;</button>
+    </div>
+
+    <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div id="cartSummaryFooter" class="hidden bg-white border-t border-[#E5DDD0] p-5 space-y-3">
+      <div class="flex gap-2">
+        <input type="text" id="promoCodeInput" placeholder="Promo code (Try GIFT10)"
+               class="flex-1 px-3.5 py-2 rounded-xl bg-ivory border border-[#DFD5C5] text-xs font-semibold uppercase focus:outline-none focus:border-maroon" />
+        <button type="button" onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-espresso text-white text-xs font-bold hover:bg-maroon transition">
+          Apply
+        </button>
+      </div>
+      <p id="promoFeedbackMsg" class="hidden text-xs font-bold"></p>
+
+      <div class="space-y-1.5 text-xs sm:text-sm pt-2 border-t border-[#E5DDD0]">
+        <div class="flex justify-between"><span>Subtotal</span><strong id="billSubtotal">&#8377;0</strong></div>
+        <div id="billDiscountRow" class="hidden flex justify-between text-emerald-700"><span>Promo Discount (10%)</span><strong id="billDiscount">-&#8377;0</strong></div>
+        <div class="flex justify-between"><span>GST (5%)</span><strong id="billGst">&#8377;0</strong></div>
+        <div class="flex justify-between"><span>Express Delivery</span><strong id="billShipping">FREE</strong></div>
+        <div class="flex justify-between items-center pt-2 border-t border-[#E5DDD0] text-maroon">
+          <span class="font-bold">Total Payable</span>
+          <span id="billGrandTotal" class="font-serif text-2xl font-bold">&#8377;0</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="openCheckoutModal()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-gold to-gold-light text-espresso font-extrabold text-sm shadow-md hover:brightness-105 transition">
+        Proceed to UPI QR Checkout &rarr;
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- UPI QR + UTR CHECKOUT MODAL                                           -->
+  <!-- ===================================================================== -->
+  <div id="checkoutModal" onclick="backdropClose(event, 'checkoutModal')" class="hidden fixed inset-0 bg-black/65 z-50 items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#E5DDD0]">
+      <div class="bg-espresso text-white px-5 py-4 flex items-center justify-between sticky top-0 z-10">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-gold-light block">Direct UPI QR Payment</span>
+          <h3 class="font-serif text-2xl font-bold">Complete Your Order</h3>
+        </div>
+        <button type="button" onclick="closeModal('checkoutModal')" class="text-2xl leading-none px-2">&times;</button>
+      </div>
+
+      <div id="checkoutStepForm" class="p-5 sm:p-6">
+        <form id="orderCheckoutForm" onsubmit="submitCustomerOrder(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-stone-500 mb-1">Full Name *</label>
+            <input type="text" id="chkName" required placeholder="e.g. Riya Malhotra"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-[#DFD5C5] text-sm focus:outline-none focus:border-maroon focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-stone-500 mb-1">Mobile Number *</label>
+            <input type="tel" id="chkPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-[#DFD5C5] text-sm focus:outline-none focus:border-maroon focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-stone-500 mb-1">Delivery Address &amp; Pincode *</label>
+            <textarea id="chkAddress" rows="2" required placeholder="House/Flat No., Street, City, State, Pincode"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-[#DFD5C5] text-sm focus:outline-none focus:border-maroon focus:bg-white"></textarea>
+          </div>
+
+          <div class="bg-ivory border-2 border-dashed border-gold rounded-2xl p-4 text-center space-y-2.5">
+            <div class="text-xs font-extrabold text-espresso">
+              Scan &amp; Pay Exact Amount: <span id="chkPayAmount" class="text-base text-maroon">&#8377;0</span>
+            </div>
+            <div class="text-[11px] text-stone-600">
+              Merchant: <strong id="chkMerchantName">Uphaar &amp; Co.</strong> &bull; UPI: <strong id="chkUpiId">uphaar@upi</strong>
+            </div>
+
+            <div id="chkQrBox" class="w-48 h-48 mx-auto bg-white rounded-2xl p-2.5 border border-[#E5DDD0] flex items-center justify-center shadow-xs"></div>
+
+            <button type="button" onclick="copyUpiId()" class="px-3.5 py-1.5 rounded-full bg-white text-maroon border border-maroon/25 text-xs font-bold hover:bg-maroon hover:text-white transition">
+              Copy UPI ID
+            </button>
+
+            <div class="text-left pt-2">
+              <label class="block text-[11px] font-extrabold uppercase tracking-wider text-maroon mb-1">
+                Enter 12-Digit UPI UTR / Transaction ID *
+              </label>
+              <input type="text" id="chkUtr" required minlength="8" maxlength="22" placeholder="e.g. 432819045612"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-maroon/35 text-sm font-mono font-bold focus:outline-none focus:border-maroon" />
+              <p class="text-[11px] text-stone-500 mt-1">
+                Starts in <strong>Pending Verification</strong> and flips to <strong>Order Successful</strong> once approved by our team.
+              </p>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-gold to-gold-light text-espresso font-extrabold text-sm shadow-md hover:brightness-105 transition">
+            Submit UTR &amp; Place Order
+          </button>
+        </form>
+      </div>
+
+      <div id="checkoutStepPending" class="hidden p-6 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 text-3xl flex items-center justify-center mx-auto font-bold">
+          &#9203;
+        </div>
+        <span id="pendingOrderBadge" class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
+          ORDER #UPH1000 &bull; PENDING VERIFICATION
+        </span>
+        <h3 class="font-serif text-3xl font-bold text-espresso">Payment Verification Pending</h3>
+        <p class="text-xs sm:text-sm text-stone-600">
+          Your UTR has been received! Once our team verifies your UPI payment, your order will flip to <strong class="text-emerald-700">Order Successful</strong> and live delivery tracking will begin.
+        </p>
+        <div id="pendingReceiptBox" class="bg-ivory rounded-2xl p-4 text-left text-xs space-y-1.5 border border-[#E5DDD0]"></div>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button type="button" onclick="openTrackAfterOrder()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-gold to-gold-light text-espresso font-extrabold text-xs sm:text-sm">
+            Track Live Status
+          </button>
+          <button type="button" onclick="finishCheckoutAndReset()" class="flex-1 py-3 rounded-xl bg-espresso text-white font-bold text-xs sm:text-sm">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOMER TRACK ORDER & 4-STAGE LIVE DELIVERY TIMELINE MODAL           -->
+  <!-- ===================================================================== -->
+  <div id="trackOrderModal" onclick="backdropClose(event, 'trackOrderModal')" class="hidden fixed inset-0 bg-black/65 z-50 items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#E5DDD0]">
+      <div class="bg-espresso text-white px-5 py-4 flex items-center justify-between sticky top-0 z-10">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-gold-light block">Payment &amp; Live Courier Tracking</span>
+          <h3 class="font-serif text-2xl font-bold">Track Your Order</h3>
+        </div>
+        <button type="button" onclick="closeModal('trackOrderModal')" class="text-2xl leading-none px-2">&times;</button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="flex gap-2">
+          <input type="text" id="trackSearchInput" oninput="renderCustomerTracker(this.value)"
+                 placeholder="Search by Order ID (e.g. UPH1042) or Mobile Number..."
+                 class="flex-1 px-4 py-2.5 rounded-xl bg-ivory border border-[#DFD5C5] text-sm focus:outline-none focus:border-maroon focus:bg-white" />
+          <button type="button" onclick="renderCustomerTracker(document.getElementById('trackSearchInput').value)"
+                  class="px-4 py-2.5 rounded-xl bg-espresso text-white text-xs font-bold">
+            Search
+          </button>
+        </div>
+        <div id="trackerOrdersContainer" class="space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETELY HIDDEN STANDALONE ADMIN STUDIO (PIN: 1234)                 -->
+  <!-- ===================================================================== -->
+  <div id="hiddenAdminStudio" class="hidden fixed inset-0 z-[9999] bg-[#141110] text-[#F5EFEA] overflow-y-auto">
+    <!-- Admin Header -->
+    <div class="sticky top-0 z-20 bg-[#1E1A18]/95 backdrop-blur-md border-b border-gold/30 py-3.5 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gold/20 border border-gold/50 text-gold-light flex items-center justify-center text-lg font-bold">
+            &#9813;
+          </div>
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-gold-light leading-none">Uphaar &amp; Co. Admin Studio</h2>
+            <p class="text-[11px] text-stone-400 mt-0.5">Sajao &amp; Edit All Hampers, Verify Orders, Customer Photos &amp; Store Settings</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="firebaseLiveBadge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-[11px] font-bold text-stone-300">
+            Local + Cloud Ready
+          </span>
+          <button type="button" id="adminLockBtn" onclick="lockAdminStudio()" class="hidden px-3.5 py-2 rounded-xl bg-white/10 text-gold-light border border-gold/30 text-xs font-bold hover:bg-white/15">
+            Lock PIN
+          </button>
+          <button type="button" onclick="exitAdminStudio()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-gold to-gold-light text-espresso text-xs font-extrabold shadow">
+            &larr; Back to Store
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin PIN Screen (Storefront is display:none while open so touches never block) -->
+    <div id="adminPinGate" class="min-h-[calc(100vh-72px)] flex items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-[#211C1A] border border-gold/40 rounded-3xl p-6 sm:p-7 shadow-2xl text-center">
+        <div class="w-14 h-14 rounded-2xl bg-gold/15 border border-gold/40 text-gold-light text-2xl flex items-center justify-center mx-auto mb-3">
+          &#128274;
+        </div>
+        <h3 class="font-serif text-3xl font-bold text-white">Admin Studio</h3>
+        <p class="text-xs text-stone-400 mt-1 mb-4">
+          Enter security PIN (auto-unlocks on 4th digit).<br />
+          <span class="text-gold-light font-bold">Default PIN: 1234</span>
+        </p>
+
+        <form onsubmit="verifyAdminPin(event)">
+          <input type="password" id="adminPinInput" maxlength="6" inputmode="numeric" oninput="onPinTyping(this.value)" placeholder="••••" required
+                 class="w-full text-center tracking-[0.5em] text-2xl font-extrabold py-3 rounded-2xl bg-[#141110] text-gold-light border border-gold/50 focus:outline-none" />
+          <p id="adminPinError" class="hidden text-xs font-bold text-red-400 mt-2">Incorrect PIN. Please try again.</p>
+
+          <div class="grid grid-cols-3 gap-2.5 my-4">
+            <button type="button" onclick="appendPin('1')" class="py-3.5 rounded-xl bg-[#2C2522] hover:bg-gold hover:text-espresso active:scale-95 font-bold text-lg transition">1</button>
+            <button type="button" onclick="appendPin('2')" class="py-3.5 rounded-xl bg-[#2C2522] hover:bg-gold hover:text-espresso active:scale-95 font-bold text-lg transition">2</button>
+            <button type="button" onclick="appendPin('3')" class="py-3.5 rounded-xl bg-[#2C2522] hover:bg-gold hover:text-espresso active:scale-95 font-bold text-lg transition">3</button>
+            <button type="button" onclick="appendPin('4')" class="py-3.5 rounded-xl bg-[#2C2522] hover:bg-gold hover:text-espresso active:scale-95 font-bold text-lg transition">4</button>
+            <button type="button" onclick="appendPin('5')" class="py-3.5 rounded-xl bg-[#2C2522] hover:bg-gold hover:text-espresso active:scale-95 font-bold text-lg transition">5</button>
+            <button type="button" onclick="appendPin('6')" class="py-3.5 rounded-xl bg-[#2C2522] hover:bg-gold hover:text-espresso active:scale-95 font-bold text-lg transition">6</button>
+            <button type="button" onclick="appendPin('7')" class="py-3.5 rounded-xl bg-[#2C2522] hover:bg-gold hover:text-espresso active:scale-95 font-bold text-lg transition">7</button>
+            <button type="button" onclick="appendPin('8')" class="py-3.5 rounded-xl bg-[#2C2522] hover:bg-gold hover:text-espresso active:scale-95 font-bold text-lg transition">8</button>
+            <button type="button" onclick="appendPin('9')" class="py-3.5 rounded-xl bg-[#2C2522] hover:bg-gold hover:text-espresso active:scale-95 font-bold text-lg transition">9</button>
+            <button type="button" onclick="clearPin()" class="py-3.5 rounded-xl bg-[#2C2522] active:scale-95 text-xs font-bold text-stone-300">Clear</button>
+            <button type="button" onclick="appendPin('0')" class="py-3.5 rounded-xl bg-[#2C2522] hover:bg-gold hover:text-espresso active:scale-95 font-bold text-lg transition">0</button>
+            <button type="button" onclick="backspacePin()" class="py-3.5 rounded-xl bg-[#2C2522] active:scale-95 text-sm font-bold text-stone-300">&#9003;</button>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-gold to-gold-light text-espresso font-extrabold text-sm shadow-lg">
+            Unlock Admin Studio
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Admin Workspace -->
+    <div id="adminWorkspace" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <!-- KPI Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-[#211C1A] border border-gold/25 rounded-2xl p-4">
+          <span class="text-[11px] uppercase font-bold text-stone-400">Verified Revenue</span>
+          <div id="kpiRevenue" class="font-serif text-2xl sm:text-3xl font-bold text-gold-light mt-1">&#8377;0</div>
+        </div>
+        <div class="bg-[#211C1A] border border-gold/25 rounded-2xl p-4">
+          <span class="text-[11px] uppercase font-bold text-stone-400">Pending Verification</span>
+          <div id="kpiPending" class="font-serif text-2xl sm:text-3xl font-bold text-amber-400 mt-1">0</div>
+        </div>
+        <div class="bg-[#211C1A] border border-gold/25 rounded-2xl p-4">
+          <span class="text-[11px] uppercase font-bold text-stone-400">Active Hampers</span>
+          <div id="kpiProducts" class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">0</div>
+        </div>
+        <div class="bg-[#211C1A] border border-gold/25 rounded-2xl p-4">
+          <span class="text-[11px] uppercase font-bold text-stone-400">Hero Spotlight</span>
+          <div id="kpiSpotlight" class="text-xs sm:text-sm font-bold text-gold-light mt-2 truncate">Royal Memory Photo Frame Trunk</div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="tabBtnHampers" onclick="switchAdminTab('hampers')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-gold to-gold-light text-espresso shadow">
+          &#10024; Sajao &amp; Edit All Hampers (<span id="tabAllHampersCount">0</span>)
+        </button>
+        <button type="button" id="tabBtnOrders" onclick="switchAdminTab('orders')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#211C1A] text-stone-300 border border-gold/25">
+          Orders, Photos &amp; Tracking (<span id="tabOrdersCount">0</span>)
+        </button>
+        <button type="button" id="tabBtnSettings" onclick="switchAdminTab('settings')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#211C1A] text-stone-300 border border-gold/25">
+          UPI QR, Support Card &amp; Cloud Sync
+        </button>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: UPGRADED 'SAJAO & EDIT ALL HAMPERS' STUDIO                   -->
+      <!-- =================================================================== -->
+      <div id="paneHampers" class="space-y-4">
+        <div class="bg-[#211C1A] border border-gold/30 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-gold-light">&#10024; Sajao &amp; Edit All Hampers</h3>
+            <p class="text-xs text-stone-400 mt-0.5">
+              Edit title, price, MRP, ribbon badge, inside-items list, device photo upload, reorder sequence (&uarr;/&darr;), or pin any hamper to the Hero Spotlight.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="openAdminProductModal(null, true)" class="px-4 py-2.5 rounded-xl bg-maroon border border-gold/50 text-gold-light text-xs font-extrabold hover:bg-maroon-light transition shadow">
+              + Add Photo Hamper
+            </button>
+            <button type="button" onclick="openAdminProductModal(null, false)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold to-gold-light text-espresso text-xs font-extrabold hover:brightness-105 transition shadow">
+              + Add New Hamper
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Pills + Admin Search -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="admFilterAll" onclick="setAdminHamperFilter('all')" class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-gold text-espresso">
+              All Hampers (<span id="cntAdmAll">0</span>)
+            </button>
+            <button type="button" id="admFilterPhoto" onclick="setAdminHamperFilter('photo')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-[#211C1A] text-stone-300 border border-gold/25">
+              &#128247; Photo Frame Hampers (<span id="cntAdmPhoto">0</span>)
+            </button>
+            <button type="button" id="admFilterRegular" onclick="setAdminHamperFilter('regular')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-[#211C1A] text-stone-300 border border-gold/25">
+              Regular Hampers (<span id="cntAdmRegular">0</span>)
+            </button>
+          </div>
+
+          <input type="search" id="adminHamperSearchInput" oninput="renderAdminHampersList()" placeholder="Search hampers in Admin..."
+                 class="px-3.5 py-2 rounded-xl bg-[#211C1A] border border-gold/30 text-xs text-white sm:w-64 focus:outline-none" />
+        </div>
+
+        <!-- Admin Hampers Grid -->
+        <div id="adminHampersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: ORDERS, CUSTOMER UPLOADED PHOTOS & DELIVERY TRACKING         -->
+      <!-- =================================================================== -->
+      <div id="paneOrders" class="hidden space-y-4">
+        <div class="bg-[#211C1A] border border-gold/25 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-gold-light">Orders, Photo Uploads &amp; Delivery Tracking</h3>
+            <p class="text-xs text-stone-400">Verify UTR payments to flip orders to <strong class="text-emerald-400">Order Successful</strong>, download customer photos, and update live courier stages.</p>
+          </div>
+          <input type="search" id="adminOrderFilterInput" oninput="renderAdminOrders(this.value)" placeholder="Filter by Order ID, Name, UTR..."
+                 class="px-3.5 py-2 rounded-xl bg-[#141110] border border-gold/30 text-xs text-white sm:w-64 focus:outline-none" />
+        </div>
+        <div id="adminOrdersList" class="space-y-4"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: UPI QR, CUSTOMER SUPPORT CARD, PIN & FIREBASE CLOUD SYNC     -->
+      <!-- =================================================================== -->
+      <div id="paneSettings" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-[#211C1A] border border-gold/25 rounded-3xl p-5 sm:p-6 space-y-4">
+          <h3 class="font-serif text-2xl font-bold text-gold-light">UPI QR Payment &amp; Security PIN</h3>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-400 mb-1">Merchant Name</label>
+            <input type="text" id="setMerchantName" oninput="previewSettingsQr()"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/35 text-sm text-white focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-400 mb-1">UPI ID (GPay / PhonePe / Paytm)</label>
+            <input type="text" id="setUpiId" oninput="previewSettingsQr()" placeholder="yourname@upi"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/35 text-sm text-white font-mono focus:outline-none" />
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-[11px] font-bold uppercase text-stone-400">Upload Custom UPI QR Image or Paste URL</label>
+            <input type="file" id="setQrFileInput" accept="image/*" onchange="uploadAdminQrFile(event)" class="text-xs text-gold-light block" />
+            <input type="text" id="setQrUrlInput" oninput="applyAdminQrUrl(this.value)" placeholder="Or paste QR image URL..."
+                   class="w-full px-3.5 py-2 rounded-xl bg-[#141110] border border-gold/35 text-xs text-white focus:outline-none" />
+            <button type="button" id="removeQrBtn" onclick="clearAdminQrFile()" class="hidden px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 border border-red-400/30 text-xs font-bold">
+              Remove Custom QR (Use Auto-Generated Dynamic QR)
+            </button>
+          </div>
+
+          <div class="bg-[#141110] border border-gold/25 rounded-2xl p-4 text-center">
+            <span class="text-[10px] uppercase tracking-widest text-gold-light font-bold block mb-2">Live Checkout QR Preview</span>
+            <div id="settingsQrPreviewBox" class="w-44 h-44 mx-auto bg-white rounded-xl p-2 flex items-center justify-center"></div>
+            <div id="settingsQrCaption" class="text-xs font-mono text-gold-light mt-2">uphaar@upi</div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-400 mb-1">Admin Security PIN (4–6 Digits)</label>
+            <input type="text" id="setAdminPin" maxlength="6" placeholder="1234"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/35 text-sm text-white font-mono focus:outline-none" />
+          </div>
+
+          <button type="button" onclick="savePaymentSettings()" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold to-gold-light text-espresso font-extrabold text-sm">
+            Save UPI QR &amp; PIN Settings
+          </button>
+
+          <!-- Optional Firebase Cloud Sync Config -->
+          <div class="pt-4 border-t border-gold/20 space-y-2.5">
+            <h4 class="font-serif text-lg font-bold text-gold-light">Optional Firebase Cloud Sync (Multi-Device)</h4>
+            <p class="text-[11px] text-stone-400">Paste your Firebase Web App JSON config (`apiKey`, `projectId`, `appId`, etc.) to sync products &amp; customer orders across all devices.</p>
+            <textarea id="setFirebaseConfig" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'
+                      class="w-full px-3 py-2 rounded-xl bg-[#141110] border border-gold/35 text-xs font-mono text-emerald-300 focus:outline-none"></textarea>
+            <button type="button" onclick="saveFirebaseConfig()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-gold/35 text-gold-light font-bold text-xs">
+              Connect &amp; Sync Firebase Cloud
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[#211C1A] border border-gold/25 rounded-3xl p-5 sm:p-6 space-y-4">
+          <h3 class="font-serif text-2xl font-bold text-gold-light">Storefront Branding &amp; Customer Support Card</h3>
+          <p class="text-xs text-stone-400">Customize your top announcement bar, header tagline, and Customer Support card live.</p>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-400 mb-1">Top Announcement Banner Text</label>
+            <input type="text" id="setAnnouncementText"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/35 text-sm text-white focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-400 mb-1">Brand Sub-Tagline (Under Uphaar &amp; Co.)</label>
+            <input type="text" id="setHeaderTagline"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/35 text-sm text-white focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-400 mb-1">Support Card Title</label>
+            <input type="text" id="setSupTitle"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/35 text-sm text-white focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-400 mb-1">Support Subtitle / Timings</label>
+            <textarea id="setSupSubtitle" rows="2"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/35 text-sm text-white focus:outline-none"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-stone-400 mb-1">WhatsApp Number</label>
+              <input type="text" id="setSupWhatsapp" placeholder="+91 98765 43210"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/35 text-sm text-white focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-stone-400 mb-1">Call Support Number</label>
+              <input type="text" id="setSupPhone" placeholder="+91 98765 43210"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/35 text-sm text-white focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-400 mb-1">Support Email</label>
+            <input type="email" id="setSupEmail" placeholder="care@uphaarandco.in"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/35 text-sm text-white focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-400 mb-1">Default WhatsApp Pre-filled Greeting</label>
+            <textarea id="setSupMessage" rows="2"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/35 text-sm text-white focus:outline-none"></textarea>
+          </div>
+
+          <button type="button" onclick="saveSupportSettings()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm transition">
+            Save Branding &amp; Support Card
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FULL HAMPER CUSTOMIZER MODAL (Title, Tagline, Price, Photo, Items)    -->
+  <!-- ===================================================================== -->
+  <div id="adminProductModal" onclick="backdropClose(event, 'adminProductModal')" class="hidden fixed inset-0 bg-black/80 z-[10000] items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#211C1A] text-[#F5EFEA] border border-gold/40 rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="bg-[#141110] border-b border-gold/30 px-5 py-4 flex items-center justify-between sticky top-0 z-10">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-gold-light block">Complete Hamper Customizer</span>
+          <h3 id="prodModalHeading" class="font-serif text-2xl font-bold text-white">Customize Gift Hamper</h3>
+        </div>
+        <button type="button" onclick="closeModal('adminProductModal')" class="text-2xl leading-none px-2 text-stone-300 hover:text-white">&times;</button>
+      </div>
+
+      <form id="adminProductForm" onsubmit="saveAdminProduct(event)" class="p-5 sm:p-6 space-y-4">
+        <input type="hidden" id="editProdId" />
+
+        <!-- Photo Upload (Auto-Compressed) + URL + Live Preview -->
+        <div class="flex flex-col sm:flex-row items-center gap-4 bg-[#141110] p-4 rounded-2xl border border-gold/25">
+          <img id="editProdPreview" src="https://placehold.co/200x150/5C1A24/E6C88B?text=Hamper" alt="Preview" class="w-32 h-24 rounded-xl object-cover border border-gold/30 shrink-0" />
+          <div class="flex-1 space-y-2 w-full">
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-gold-light">
+              Upload Hamper Photo from Device (Auto-Optimized)
+            </label>
+            <input type="file" accept="image/*" onchange="handleAdminProductPhoto(event)" class="text-xs text-stone-300 w-full" />
+            <input type="text" id="editProdImgUrl" oninput="document.getElementById('editProdPreview').src=this.value" placeholder="Or paste image URL (https://...)"
+                   class="w-full px-3 py-1.5 rounded-xl bg-[#211C1A] border border-gold/30 text-xs text-white focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Title & Tagline -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase text-stone-400 mb-1">Hamper Title *</label>
+            <input type="text" id="editProdName" required placeholder="e.g. Royal Memory Photo Trunk"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/30 text-sm text-white focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase text-stone-400 mb-1">Subtitle / Tagline</label>
+            <input type="text" id="editProdTagline" placeholder="e.g. Handcrafted Brass & Belgian Truffles"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/30 text-sm text-white focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Selling Price, MRP & Ribbon Badge -->
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase text-stone-400 mb-1">Selling Price (&#8377;) *</label>
+            <input type="number" id="editProdPrice" min="1" required
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/30 text-sm text-white font-bold focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase text-stone-400 mb-1">Original MRP (&#8377;) *</label>
+            <input type="number" id="editProdMrp" min="1" required
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/30 text-sm text-white focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase text-stone-400 mb-1">Ribbon Badge</label>
+            <input type="text" id="editProdBadge" placeholder="Bestseller / New"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#141110] border border-gold/30 text-sm text-gold-light focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Category, Visibility & Stock -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase text-stone-400 mb-1">Category *</label>
+            <select id="editProdCategory" class="w-full px-3 py-2.5 rounded-xl bg-[#141110] border border-gold/30 text-xs sm:text-sm text-white focus:outline-none">
+              <option value="Custom Photo Frame">Custom Photo Frame</option>
+              <option value="Festive">Festive</option>
+              <option value="Wedding">Wedding</option>
+              <option value="Corporate">Corporate</option>
+              <option value="Birthday">Birthday</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase text-stone-400 mb-1">Store Visibility</label>
+            <select id="editProdVisible" class="w-full px-3 py-2.5 rounded-xl bg-[#141110] border border-gold/30 text-xs sm:text-sm text-white focus:outline-none">
+              <option value="true">Visible on Store</option>
+              <option value="false">Hidden from Store</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase text-stone-400 mb-1">Stock Status</label>
+            <select id="editProdStock" class="w-full px-3 py-2.5 rounded-xl bg-[#141110] border border-gold/30 text-xs sm:text-sm text-white focus:outline-none">
+              <option value="true">In Stock</option>
+              <option value="false">Sold Out</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Hamper Type Toggle + Featured Hero Spotlight -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-[#141110] border border-gold/30 cursor-pointer">
+            <input type="checkbox" id="editProdRequiresPhoto" onchange="toggleFrameFinishPicker()" class="accent-gold w-4 h-4" />
+            <span class="text-xs font-extrabold text-gold-light">&#128247; Custom Photo Frame Hamper</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-[#141110] border border-gold/30 cursor-pointer">
+            <input type="checkbox" id="editProdFeatured" class="accent-gold w-4 h-4" />
+            <span class="text-xs font-extrabold text-amber-300">&#9733; Pin to Hero Spotlight</span>
+          </label>
+        </div>
+
+        <!-- Frame Finish Options (Shown when Photo Hamper is checked) -->
+        <div id="editFrameFinishesBox" class="hidden bg-[#141110] p-3.5 rounded-2xl border border-gold/25 space-y-2">
+          <span class="block text-[11px] font-extrabold uppercase text-gold-light">Available Frame Finishes for Customer</span>
+          <div class="flex flex-wrap gap-4 text-xs">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="finGold" checked class="accent-gold" /> <span>Gold Brass</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="finWalnut" checked class="accent-gold" /> <span>Royal Walnut</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="finIvory" checked class="accent-gold" /> <span>Ivory Pearl</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Inside Items Builder -->
+        <div class="bg-[#141110] p-3.5 rounded-2xl border border-gold/25 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-extrabold uppercase tracking-wider text-gold-light">
+              Hamper Contents / Inside Items List
+            </label>
+            <span class="text-[10px] text-stone-400">Shown cleanly to customers</span>
+          </div>
+          <div id="editInsideItemsList" class="space-y-2"></div>
+          <div class="flex gap-2">
+            <input type="text" id="newInsideItemInput" onkeydown="if(event.key==='Enter'){event.preventDefault();addInsideItemRow();}"
+                   placeholder="e.g. 24K Gold Foil Almonds (150g)"
+                   class="flex-1 px-3 py-2 rounded-xl bg-[#211C1A] border border-gold/30 text-xs text-white focus:outline-none" />
+            <button type="button" onclick="addInsideItemRow()" class="px-3.5 py-2 rounded-xl bg-gold text-espresso text-xs font-extrabold">
+              + Add Item
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase text-stone-400 mb-1">Description *</label>
+          <textarea id="editProdDesc" rows="2" required placeholder="Describe the packaging, ribbons, and gifting experience..."
+                    class="w-full px-3.5 py-2 rounded-xl bg-[#141110] border border-gold/30 text-sm text-white focus:outline-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('adminProductModal')" class="px-4 py-2.5 rounded-xl border border-stone-600 text-xs font-bold text-stone-300">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-gold to-gold-light text-espresso text-xs font-extrabold shadow">
+            Save &amp; Update Live
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Photo Fullscreen Lightbox -->
+  <div id="adminPhotoLightbox" onclick="backdropClose(event, 'adminPhotoLightbox')" class="hidden fixed inset-0 bg-black/85 z-[10000] items-center justify-center p-4">
+    <div class="bg-[#211C1A] border border-gold/40 rounded-3xl max-w-md w-full p-5 text-center space-y-3">
+      <div class="flex items-center justify-between text-gold-light">
+        <strong id="lightboxTitle" class="font-serif text-lg">Customer Photo</strong>
+        <button type="button" onclick="closeModal('adminPhotoLightbox')" class="text-2xl leading-none">&times;</button>
+      </div>
+      <img id="lightboxImg" src="" alt="Customer Uploaded Frame Photo" class="w-full max-h-[65vh] object-contain rounded-2xl bg-black" />
+      <p id="lightboxCaption" class="text-xs italic text-stone-300"></p>
+      <a id="lightboxDownloadBtn" href="#" download="customer-hamper-photo.png" class="inline-block w-full py-2.5 rounded-xl bg-gold text-espresso text-xs font-extrabold">
+        &#11015; Download High-Res Customer Photo
+      </a>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[10001] bg-emerald-950 text-emerald-100 border border-emerald-400 px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold shadow-2xl opacity-0 pointer-events-none transition-all duration-200 max-w-[92vw] text-center"></div>
+
+  <!-- Optional Firebase SDK (Loaded Safely for Real-Time Cloud Sync when Configured) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // SAFE STORAGE LAYER (In-Memory + localStorage Fallback)
+      // =====================================================================
+      var memoryStore = {};
+      function storageGet(key) {
+        try {
+          if (window.localStorage) {
+            var val = window.localStorage.getItem(key);
+            if (val !== null) return val;
+          }
+        } catch (e) {}
+        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+      }
+
+      function storageSet(key, val) {
+        memoryStore[key] = val;
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, val);
+          }
+        } catch (e) {}
+      }
+
+      function loadJson(key, fallback) {
+        try {
+          var raw = storageGet(key);
+          return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+        } catch (e) {
+          return JSON.parse(JSON.stringify(fallback));
+        }
+      }
+
+      // =====================================================================
+      // CLIENT-SIDE CANVAS IMAGE COMPRESSOR (Prevents localStorage Quota Issues)
+      // =====================================================================
+      function compressImageFile(file, maxDim, quality, callback) {
+        if (!file || typeof FileReader === 'undefined') return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var w = img.width;
+            var h = img.height;
+            var limit = maxDim || 900;
+            if (w > limit || h > limit) {
+              if (w > h) {
+                h = Math.round((h * limit) / w);
+                w = limit;
+              } else {
+                w = Math.round((w * limit) / h);
+                h = limit;
+              }
+            }
+            var canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            var ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            var compressed = canvas.toDataURL('image/jpeg', quality || 0.78);
+            callback(compressed);
+          };
+          img.onerror = function () {
+            callback(ev.target.result);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Sample SVG Photo for Pre-Seeded Order Demo
+      var SAMPLE_COUPLE_PHOTO = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5C1A24"/><stop offset="100%" stop-color="#B48A3E"/></linearGradient></defs>' +
+        '<rect width="400" height="480" fill="url(#g)"/>' +
+        '<circle cx="200" cy="180" r="78" fill="#FAF7F2" opacity="0.92"/>' +
+        '<text x="200" y="195" font-size="64" text-anchor="middle" fill="#5C1A24">&#10084;</text>' +
+        '<text x="200" y="315" font-family="Georgia, serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#FAF7F2">Aarav &amp; Meera</text>' +
+        '<text x="200" y="350" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#E6C88B">Custom Photo Print Sample</text>' +
+        '</svg>'
+      );
+
+      var DEFAULT_PRODUCTS = [
+        {
+          id: 1,
+          name: 'Royal Memory Photo Frame Trunk',
+          tagline: 'Gold Brass Frame + Belgian Truffles',
+          category: 'Custom Photo Frame',
+          badge: 'Bestseller',
+          price: 2199,
+          mrp: 2699,
+          inStock: true,
+          visible: true,
+          featured: true,
+          requiresPhoto: true,
+          frameFinishes: ['Gold Brass', 'Royal Walnut', 'Ivory Pearl'],
+          insideItems: [
+            'Custom Printed Brass Photo Frame (5x7 in)',
+            '16-Pc Ferrero Rocher Chocolate Box',
+            'Damascus Rose & Oud Soy Candle',
+            'Gold-Foiled Personal Keepsake Card'
+          ],
+          image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80',
+          desc: 'Includes a heavy gold-plated brass photo frame printed with your uploaded photo, 16-Pc Ferrero Rocher, and rose soy candle.'
+        },
+        {
+          id: 2,
+          name: 'Cherished Moments Polaroid & Truffle Box',
+          tagline: 'Velvet Keepsake Chest + Fairy Lights',
+          category: 'Custom Photo Frame',
+          badge: 'New Arrival',
+          price: 1649,
+          mrp: 1999,
+          inStock: true,
+          visible: true,
+          featured: false,
+          requiresPhoto: true,
+          frameFinishes: ['Gold Brass', 'Royal Walnut', 'Ivory Pearl'],
+          insideItems: [
+            'Framed Archival Memory Print',
+            'Belgian Dark Chocolate Truffles (12 Pc)',
+            'Warm Copper Fairy-Light Glass Jar',
+            'Satin Ribbon Gift Wrapping'
+          ],
+          image: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=80',
+          desc: 'Velvet keepsake box featuring your custom framed memory, Belgian dark chocolate truffles, and fairy-light glass jar.'
+        },
+        {
+          id: 3,
+          name: 'Shahi Festive Brass Diya & Kesar Trunk',
+          tagline: 'Antique Brass Diyas + Saffron Dry Fruits',
+          category: 'Festive',
+          badge: 'Limited Edition',
+          price: 1999,
+          mrp: 2499,
+          inStock: true,
+          visible: true,
+          featured: false,
+          requiresPhoto: false,
+          frameFinishes: [],
+          insideItems: [
+            'Pair of Handcrafted Antique Brass Diyas',
+            '24K Gold Foil Kesar Almonds (150g)',
+            'Pistachio-Stuffed Medjool Dates',
+            'Mysore Sandalwood Incense Cones'
+          ],
+          image: 'https://images.unsplash.com/photo-1605196560547-b2f728128355?auto=format&fit=crop&w=800&q=80',
+          desc: 'Handcrafted antique brass diyas, saffron roasted almonds, pistachio-stuffed Medjool dates, and sandalwood incense.'
+        },
+        {
+          id: 4,
+          name: 'Wedding & Anniversary Rose Keepsake Box',
+          tagline: 'Couple Tabletop Frame + Artisanal Spa',
+          category: 'Wedding',
+          badge: 'Trending',
+          price: 1849,
+          mrp: 2299,
+          inStock: true,
+          visible: true,
+          featured: false,
+          requiresPhoto: true,
+          frameFinishes: ['Gold Brass', 'Royal Walnut', 'Ivory Pearl'],
+          insideItems: [
+            'Custom Couple Tabletop Photo Frame',
+            'Damascus Rose Jar Candle',
+            'Whipped Shea & Almond Body Butter',
+            'Assorted Hazelnut Pralines'
+          ],
+          image: 'https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?auto=format&fit=crop&w=800&q=80',
+          desc: 'Custom tabletop photo frame with your uploaded picture, Damascus rose candle, whipped shea butter, and artisanal chocolates.'
+        },
+        {
+          id: 5,
+          name: 'Artisanal Belgian Coffee & Truffle Chest',
+          tagline: 'Single-Origin Arabica + Gold Ceramic Mug',
+          category: 'Corporate',
+          badge: 'Bestseller',
+          price: 1599,
+          mrp: 1999,
+          inStock: true,
+          visible: true,
+          featured: false,
+          requiresPhoto: false,
+          frameFinishes: [],
+          insideItems: [
+            'Chikmagalur Single-Origin Arabica Roast',
+            'Belgian Dark Praline Box',
+            'Roasted Almond Biscotti',
+            'Gold-Rimmed Ceramic Mug'
+          ],
+          image: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80',
+          desc: 'Single-origin Chikmagalur Arabica roast, Belgian dark praline box, almond biscotti, and gold-rimmed ceramic mug.'
+        },
+        {
+          id: 6,
+          name: 'Birthday Midnight Celebration Trunk',
+          tagline: 'Fudgy Brownie Bites + Vanilla Jar Candle',
+          category: 'Birthday',
+          badge: 'Popular',
+          price: 1399,
+          mrp: 1749,
+          inStock: true,
+          visible: true,
+          featured: false,
+          requiresPhoto: false,
+          frameFinishes: [],
+          insideItems: [
+            'Belgian Fudgy Brownie Bites',
+            'Roasted Hazelnut Chocolate Bark',
+            'Madagascar Vanilla Bean Jar Candle',
+            'Gold-Foiled Birthday Greeting Card'
+          ],
+          image: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80',
+          desc: 'Fudgy brownie bites, hazelnut chocolate bark, vanilla bean jar candle, and gold-foiled birthday keepsake card.'
+        }
+      ];
+
+      var DEFAULT_CONFIG = {
+        announcementText: 'Complimentary Express Gift Delivery above ₹1,499 • Use Code GIFT10 for 10% OFF',
+        headerTagline: 'Bespoke Luxury Gifting',
+        merchantName: 'Uphaar & Co.',
+        upiId: 'uphaar@upi',
+        customQrImage: '',
+        adminPin: '1234',
+        supportTitle: 'Need Help With Photo Hampers or Custom Orders?',
+        supportSubtitle: 'Our gifting stylists are available Mon–Sat, 10:00 AM – 8:00 PM IST for photo frame previews, bulk festive trunks, and delivery assistance.',
+        supportWhatsapp: '+91 98765 43210',
+        supportPhone: '+91 98765 43210',
+        supportEmail: 'care@uphaarandco.in',
+        supportMessage: 'Hello Uphaar & Co.! I need assistance with a gift hamper order.',
+        firebaseConfigStr: ''
+      };
+
+      var DEFAULT_ORDERS = [
+        {
+          orderId: 'UPH1042',
+          createdAt: 'Today, 06:15 PM',
+          customerName: 'Meera Kapoor',
+          phone: '9876543210',
+          address: 'B-42, Defence Colony, New Delhi - 110024',
+          utr: '432981745610',
+          total: 2309,
+          status: 'Payment Verification Pending',
+          deliveryStage: 'Order Confirmed & Packed',
+          courierName: '',
+          trackingId: '',
+          trackingNote: 'Awaiting payment verification before workshop photo framing begins.',
+          items: [
+            {
+              name: 'Royal Memory Photo Frame Trunk',
+              qty: 1,
+              price: 2199,
+              frameFinish: 'Gold Brass',
+              occasion: 'Anniversary',
+              customPhoto: SAMPLE_COUPLE_PHOTO,
+              customCaption: 'Happy 5th Anniversary Aarav & Meera!'
+            }
+          ]
+        }
+      ];
+
+      var DELIVERY_STAGES = [
+        'Order Confirmed & Packed',
+        'Shipped',
+        'Out for Delivery',
+        'Delivered'
+      ];
+
+      var state = {
+        products: loadJson('uphaar_products_v5', DEFAULT_PRODUCTS),
+        config: Object.assign({}, DEFAULT_CONFIG, loadJson('uphaar_config_v5', DEFAULT_CONFIG)),
+        orders: loadJson('uphaar_orders_v5', DEFAULT_ORDERS),
+        cart: [],
+        activeCategory: 'All Hampers',
+        searchQuery: '',
+        promoApplied: false,
+        adminUnlocked: false,
+        adminHamperFilter: 'all',
+        modalInsideItems: [],
+        activePhotoProductId: null,
+        uploadedPhotoDataUrl: '',
+        lastOrderId: '',
+        db: null
+      };
+
+      // =====================================================================
+      // OPTIONAL FIREBASE CLOUD SYNC ENGINE
+      // =====================================================================
+      function initFirebaseIfConfigured() {
+        var raw = (state.config.firebaseConfigStr || '').trim();
+        var badge = document.getElementById('firebaseLiveBadge');
+        if (!raw || typeof firebase === 'undefined') {
+          if (badge) badge.textContent = 'Local Storage Active';
+          return;
+        }
+        try {
+          var cfg = JSON.parse(raw);
+          if (!cfg || !cfg.apiKey || !cfg.projectId) return;
+          if (!firebase.apps.length) {
+            firebase.initializeApp(cfg);
+          }
+          state.db = firebase.firestore();
+          if (badge) {
+            badge.textContent = '● Firebase Live Synced';
+            badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-950 border border-emerald-500/40 text-[11px] font-extrabold text-emerald-300';
+          }
+
+          // Listen to live catalog & orders from Firestore
+          state.db.collection('uphaar_store').doc('catalog').onSnapshot(function (doc) {
+            if (doc.exists && doc.data() && Array.isArray(doc.data().products)) {
+              state.products = doc.data().products;
+              storageSet('uphaar_products_v5', JSON.stringify(state.products));
+              renderAllStoreViews();
+              if (state.adminUnlocked) refreshAdminWorkspace();
+            }
+          });
+
+          state.db.collection('uphaar_store').doc('settings').onSnapshot(function (doc) {
+            if (doc.exists && doc.data()) {
+              state.config = Object.assign({}, state.config, doc.data());
+              storageSet('uphaar_config_v5', JSON.stringify(state.config));
+              renderStoreBrandingAndSupport();
+            }
+          });
+
+          state.db.collection('uphaar_orders').orderBy('createdTimestamp', 'desc').onSnapshot(function (snap) {
+            if (!snap.empty) {
+              var cloudOrders = [];
+              snap.forEach(function (d) { cloudOrders.push(d.data()); });
+              state.orders = cloudOrders;
+              storageSet('uphaar_orders_v5', JSON.stringify(state.orders));
+              updateHeaderOrderBadge();
+              if (state.adminUnlocked) refreshAdminWorkspace();
+            }
+          });
+        } catch (err) {
+          if (badge) badge.textContent = 'Local Storage Active';
+        }
+      }
+
+      function persistAll() {
+        storageSet('uphaar_products_v5', JSON.stringify(state.products));
+        storageSet('uphaar_config_v5', JSON.stringify(state.config));
+        storageSet('uphaar_orders_v5', JSON.stringify(state.orders));
+
+        if (state.db) {
+          try {
+            state.db.collection('uphaar_store').doc('catalog').set({ products: state.products });
+            var safeCfg = Object.assign({}, state.config);
+            delete safeCfg.firebaseConfigStr;
+            state.db.collection('uphaar_store').doc('settings').set(safeCfg);
+          } catch (e) {}
+        }
+      }
+
+      function syncOrderToCloud(orderObj) {
+        if (!state.db || !orderObj) return;
+        try {
+          var payload = Object.assign({}, orderObj, { createdTimestamp: Date.now() });
+          state.db.collection('uphaar_orders').doc(orderObj.orderId).set(payload);
+        } catch (e) {}
+      }
+
+      // =====================================================================
+      // FORMATTING & QR HELPERS
+      // =====================================================================
+      function formatINR(num) {
+        return '₹' + (Number(num) || 0).toLocaleString('en-IN');
+      }
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function escAttr(str) {
+        return String(str || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function calcDiscountPct(price, mrp) {
+        var p = Number(price) || 0;
+        var m = Number(mrp) || 0;
+        if (m <= p || m <= 0) return 0;
+        return Math.round(((m - p) / m) * 100);
+      }
+
+      function buildUpiQrSvg(uri, px) {
+        var size = px || 170;
+        var grid = 21;
+        var hash = 2166136261;
+        var str = String(uri || 'upi://pay?pa=uphaar@upi');
+        for (var i = 0; i < str.length; i++) {
+          hash ^= str.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        function isFinder(r, c) {
+          var tl = r < 7 && c < 7;
+          var tr = r < 7 && c >= grid - 7;
+          var bl = r >= grid - 7 && c < 7;
+          if (!tl && !tr && !bl) return false;
+          var lr = r < 7 ? r : r - (grid - 7);
+          var lc = c < 7 ? c : c - (grid - 7);
+          return lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+        }
+        var rects = '';
+        for (var r = 0; r < grid; r++) {
+          for (var c = 0; c < grid; c++) {
+            var bit = isFinder(r, c)
+              ? true
+              : (((Math.imul(r * 37 + c * 19 + (hash & 0xffff), 2654435761) ^ (hash >>> ((r + c) % 16))) & 1) === 1);
+            if (bit) {
+              rects += '<rect x="' + c + '" y="' + r + '" width="1" height="1" fill="#1C1917"/>';
+            }
+          }
+        }
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + grid + ' ' + grid + '" width="' + size + '" height="' + size + '" shape-rendering="crispEdges">' +
+          '<rect width="' + grid + '" height="' + grid + '" fill="#FFFFFF"/>' + rects + '</svg>';
+      }
+
+      function renderCheckoutQr(container, amount) {
+        if (!container) return;
+        if (state.config.customQrImage) {
+          container.innerHTML = '<img src="' + escAttr(state.config.customQrImage) + '" alt="Merchant UPI QR" class="w-full h-full object-contain rounded-lg" />';
+          return;
+        }
+        var upiUri = 'upi://pay?pa=' + encodeURIComponent(state.config.upiId || 'uphaar@upi') +
+                     '&pn=' + encodeURIComponent(state.config.merchantName || 'Uphaar & Co.') +
+                     (amount ? '&am=' + encodeURIComponent(amount) : '') +
+                     '&cu=INR';
+        container.innerHTML = buildUpiQrSvg(upiUri, 168);
+      }
+
+      // =====================================================================
+      // HIDDEN 3-TAP ADMIN STUDIO TRIGGER & INSTANT AUTO-UNLOCK PIN (1234)
+      // =====================================================================
+      window.openAdminStudio = function () {
+        var studio = document.getElementById('hiddenAdminStudio');
+        var storefront = document.getElementById('storefrontWrapper');
+        if (!studio) return;
+        // Hide storefront layers while Admin is open so mobile touches & PIN keypad never get blocked
+        if (storefront) storefront.style.display = 'none';
+        studio.classList.remove('hidden');
+        syncAdminViewState();
+      };
+
+      window.exitAdminStudio = function () {
+        var studio = document.getElementById('hiddenAdminStudio');
+        var storefront = document.getElementById('storefrontWrapper');
+        if (studio) studio.classList.add('hidden');
+        if (storefront) storefront.style.display = '';
+        if (window.location.hash === '#admin') {
+          try {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          } catch (e) {}
+        }
+      };
+
+      function bindTripleTapTrigger(el) {
+        if (!el) return;
+        var tapTimestamps = [];
+        var lastEventTime = 0;
+
+        function registerTap(e) {
+          var now = Date.now();
+          if (now - lastEventTime < 120) return;
+          lastEventTime = now;
+
+          if (e && e.cancelable && e.type === 'touchend') {
+            e.preventDefault();
+          }
+
+          tapTimestamps = tapTimestamps.filter(function (t) { return now - t <= 1500; });
+          tapTimestamps.push(now);
+
+          if (tapTimestamps.length >= 3) {
+            tapTimestamps = [];
+            window.openAdminStudio();
+          }
+        }
+
+        el.addEventListener('touchend', registerTap, { passive: false });
+        el.addEventListener('pointerup', registerTap);
+        el.addEventListener('click', registerTap);
+      }
+
+      bindTripleTapTrigger(document.getElementById('secretCornerTrigger'));
+      bindTripleTapTrigger(document.getElementById('footerCopyrightTrigger'));
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+          e.preventDefault();
+          window.openAdminStudio();
+        }
+      });
+
+      function handleHashRoute() {
+        if (window.location.hash === '#admin') {
+          window.openAdminStudio();
+        }
+      }
+      window.addEventListener('hashchange', handleHashRoute);
+
+      function syncAdminViewState() {
+        var gate = document.getElementById('adminPinGate');
+        var workspace = document.getElementById('adminWorkspace');
+        var lockBtn = document.getElementById('adminLockBtn');
+
+        if (state.adminUnlocked) {
+          gate.classList.add('hidden');
+          workspace.classList.remove('hidden');
+          lockBtn.classList.remove('hidden');
+          refreshAdminWorkspace();
+        } else {
+          gate.classList.remove('hidden');
+          workspace.classList.add('hidden');
+          lockBtn.classList.add('hidden');
+          var inp = document.getElementById('adminPinInput');
+          if (inp) inp.value = '';
+          document.getElementById('adminPinError').classList.add('hidden');
+        }
+      }
+
+      function checkPinMatch(val) {
+        var expected = String(state.config.adminPin || '1234');
+        if (val === expected) {
+          state.adminUnlocked = true;
+          document.getElementById('adminPinError').classList.add('hidden');
+          syncAdminViewState();
+          notifyToast('Admin Studio Unlocked!');
+          return true;
+        }
+        return false;
+      }
+
+      window.onPinTyping = function (val) {
+        document.getElementById('adminPinError').classList.add('hidden');
+        var expected = String(state.config.adminPin || '1234');
+        if (val.length === expected.length) {
+          if (!checkPinMatch(val)) {
+            document.getElementById('adminPinError').classList.remove('hidden');
+          }
+        }
+      };
+
+      window.appendPin = function (digit) {
+        var inp = document.getElementById('adminPinInput');
+        if (!inp || inp.value.length >= 6) return;
+        inp.value += digit;
+        window.onPinTyping(inp.value);
+      };
+
+      window.clearPin = function () {
+        var inp = document.getElementById('adminPinInput');
+        if (inp) inp.value = '';
+        document.getElementById('adminPinError').classList.add('hidden');
+      };
+
+      window.backspacePin = function () {
+        var inp = document.getElementById('adminPinInput');
+        if (inp) inp.value = inp.value.slice(0, -1);
+        document.getElementById('adminPinError').classList.add('hidden');
+      };
+
+      window.verifyAdminPin = function (e) {
+        if (e) e.preventDefault();
+        var inp = document.getElementById('adminPinInput');
+        if (!checkPinMatch(inp.value.trim())) {
+          document.getElementById('adminPinError').classList.remove('hidden');
+          inp.value = '';
+        }
+      };
+
+      window.lockAdminStudio = function () {
+        state.adminUnlocked = false;
+        syncAdminViewState();
+      };
+
+      window.switchAdminTab = function (tab) {
+        var tabs = {
+          hampers: { pane: 'paneHampers', btn: 'tabBtnHampers' },
+          orders: { pane: 'paneOrders', btn: 'tabBtnOrders' },
+          settings: { pane: 'paneSettings', btn: 'tabBtnSettings' }
+        };
+        Object.keys(tabs).forEach(function (k) {
+          var pane = document.getElementById(tabs[k].pane);
+          var btn = document.getElementById(tabs[k].btn);
+          if (k === tab) {
+            pane.classList.remove('hidden');
+            btn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-gold to-gold-light text-espresso shadow';
+          } else {
+            pane.classList.add('hidden');
+            btn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#211C1A] text-stone-300 border border-gold/25';
+          }
+        });
+        if (tab === 'settings') loadSettingsIntoForm();
+      };
+
+      function refreshAdminWorkspace() {
+        var verifiedRev = state.orders
+          .filter(function (o) { return o.status === 'Order Successful'; })
+          .reduce(function (sum, o) { return sum + (Number(o.total) || 0); }, 0);
+        var pendingCnt = state.orders.filter(function (o) { return o.status === 'Payment Verification Pending'; }).length;
+        var activeCount = state.products.filter(function (p) { return p.visible !== false; }).length;
+        var spotlightProd = state.products.find(function (p) { return p.featured; }) || state.products[0];
+
+        document.getElementById('kpiRevenue').textContent = formatINR(verifiedRev);
+        document.getElementById('kpiPending').textContent = String(pendingCnt);
+        document.getElementById('kpiProducts').textContent = activeCount + ' / ' + state.products.length;
+        document.getElementById('kpiSpotlight').textContent = spotlightProd ? spotlightProd.name : 'None';
+
+        document.getElementById('tabAllHampersCount').textContent = String(state.products.length);
+        document.getElementById('tabOrdersCount').textContent = String(state.orders.length);
+
+        renderAdminHampersList();
+        renderAdminOrders(document.getElementById('adminOrderFilterInput') ? document.getElementById('adminOrderFilterInput').value : '');
+        loadSettingsIntoForm();
+      }
+
+      // =====================================================================
+      // UPGRADED 'SAJAO & EDIT ALL HAMPERS' ADMIN STUDIO LOGIC
+      // =====================================================================
+      window.setAdminHamperFilter = function (filter) {
+        state.adminHamperFilter = filter;
+        var map = {
+          all: 'admFilterAll',
+          photo: 'admFilterPhoto',
+          regular: 'admFilterRegular'
+        };
+        Object.keys(map).forEach(function (k) {
+          var btn = document.getElementById(map[k]);
+          if (!btn) return;
+          if (k === filter) {
+            btn.className = 'px-3.5 py-2 rounded-full text-xs font-extrabold bg-gold text-espresso';
+          } else {
+            btn.className = 'px-3.5 py-2 rounded-full text-xs font-bold bg-[#211C1A] text-stone-300 border border-gold/25';
+          }
+        });
+        renderAdminHampersList();
+      };
+
+      window.renderAdminHampersList = function () {
+        var grid = document.getElementById('adminHampersGrid');
+        if (!grid) return;
+
+        var totalAll = state.products.length;
+        var totalPhoto = state.products.filter(function (p) { return Boolean(p.requiresPhoto); }).length;
+        var totalReg = totalAll - totalPhoto;
+
+        document.getElementById('cntAdmAll').textContent = String(totalAll);
+        document.getElementById('cntAdmPhoto').textContent = String(totalPhoto);
+        document.getElementById('cntAdmRegular').textContent = String(totalReg);
+
+        var q = (document.getElementById('adminHamperSearchInput') ? document.getElementById('adminHamperSearchInput').value : '').trim().toLowerCase();
+
+        var list = state.products.filter(function (p) {
+          if (state.adminHamperFilter === 'photo' && !p.requiresPhoto) return false;
+          if (state.adminHamperFilter === 'regular' && p.requiresPhoto) return false;
+          if (!q) return true;
+          return p.name.toLowerCase().indexOf(q) !== -1 ||
+                 (p.tagline || '').toLowerCase().indexOf(q) !== -1 ||
+                 p.category.toLowerCase().indexOf(q) !== -1;
+        });
+
+        if (!list.length) {
+          grid.innerHTML = '<div class="col-span-full bg-[#211C1A] border border-gold/25 rounded-2xl p-8 text-center text-xs text-stone-400">No hampers match this filter. Click "+ Add New Hamper" above to create one.</div>';
+          return;
+        }
+
+        grid.innerHTML = list.map(function (p) {
+          var realIndex = state.products.findIndex(function (item) { return item.id === p.id; });
+          var isFirst = realIndex === 0;
+          var isLast = realIndex === state.products.length - 1;
+          var isVisible = p.visible !== false;
+          var isInStock = p.inStock !== false;
+          var disc = calcDiscountPct(p.price, p.mrp);
+          var itemsPreview = Array.isArray(p.insideItems) && p.insideItems.length
+            ? p.insideItems.slice(0, 3).join(' • ') + (p.insideItems.length > 3 ? (' +' + (p.insideItems.length - 3) + ' more') : '')
+            : p.desc;
+
+          return (
+            '<div class="bg-[#211C1A] border ' + (p.featured ? 'border-amber-400 ring-1 ring-amber-400/40' : 'border-gold/25') + ' rounded-2xl overflow-hidden flex flex-col justify-between transition">' +
+              '<div>' +
+                '<div class="relative aspect-4/3 bg-[#141110]">' +
+                  '<img src="' + escAttr(p.image) + '" onerror="this.src=\'https://placehold.co/600x450/5C1A24/E6C88B?text=Hamper\'" alt="' + escAttr(p.name) + '" class="w-full h-full object-cover ' + (!isVisible ? 'opacity-45 grayscale' : '') + '" />' +
+                  '<div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">' +
+                    '<span class="bg-black/80 text-gold-light text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">#' + (realIndex + 1) + '</span>' +
+                    (p.requiresPhoto ? '<span class="bg-maroon text-gold-light border border-gold/40 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">&#128247; Photo Frame</span>' : '') +
+                    (p.badge ? '<span class="bg-gold text-espresso text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">' + esc(p.badge) + '</span>' : '') +
+                  '</div>' +
+
+                  '<!-- Reorder Up / Down & Featured Hero Spotlight Controls -->' +
+                  '<div class="absolute top-2.5 right-2.5 flex items-center gap-1">' +
+                    '<button type="button" onclick="toggleHeroSpotlight(' + p.id + ')" title="Pin to Hero Spotlight" class="w-7 h-7 rounded-lg ' + (p.featured ? 'bg-amber-400 text-espresso' : 'bg-black/75 text-stone-300 hover:text-amber-300') + ' text-xs font-extrabold flex items-center justify-center shadow">&#9733;</button>' +
+                    '<button type="button" onclick="moveHamperOrder(' + p.id + ', -1)" ' + (isFirst ? 'disabled' : '') + ' title="Move Up on Storefront" class="w-7 h-7 rounded-lg bg-black/75 text-white disabled:opacity-30 hover:bg-gold hover:text-espresso text-xs font-extrabold flex items-center justify-center shadow">&uarr;</button>' +
+                    '<button type="button" onclick="moveHamperOrder(' + p.id + ', 1)" ' + (isLast ? 'disabled' : '') + ' title="Move Down on Storefront" class="w-7 h-7 rounded-lg bg-black/75 text-white disabled:opacity-30 hover:bg-gold hover:text-espresso text-xs font-extrabold flex items-center justify-center shadow">&darr;</button>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="p-4 space-y-2">' +
+                  '<div class="flex items-center justify-between text-[11px] font-bold">' +
+                    '<span class="text-gold-light">' + esc(p.category) + '</span>' +
+                    '<div class="flex items-center gap-1.5">' +
+                      '<span class="px-2 py-0.5 rounded text-[10px] ' + (isVisible ? 'bg-sky-500/20 text-sky-300' : 'bg-stone-700 text-stone-300') + '">' + (isVisible ? 'Visible' : 'Hidden') + '</span>' +
+                      '<span class="px-2 py-0.5 rounded text-[10px] ' + (isInStock ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300') + '">' + (isInStock ? 'In Stock' : 'Sold Out') + '</span>' +
+                    '</div>' +
+                  '</div>' +
+
+                  '<h4 class="font-serif text-lg font-bold text-white leading-snug">' + esc(p.name) + '</h4>' +
+                  (p.tagline ? '<p class="text-[11px] text-gold-light/85 font-medium">' + esc(p.tagline) + '</p>' : '') +
+                  '<p class="text-[11px] text-stone-400 line-clamp-2">' + esc(itemsPreview) + '</p>' +
+
+                  '<div class="flex items-center gap-2 pt-1">' +
+                    '<strong class="text-base text-gold-light">' + formatINR(p.price) + '</strong>' +
+                    '<span class="text-xs text-stone-500 line-through">' + formatINR(p.mrp) + '</span>' +
+                    (disc > 0 ? '<span class="text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">' + disc + '% OFF</span>' : '') +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<!-- Quick Arrangement & Edit Action Bar -->' +
+              '<div class="p-3 bg-[#141110] border-t border-gold/20 space-y-2">' +
+                '<div class="grid grid-cols-3 gap-1.5">' +
+                  '<button type="button" onclick="openAdminProductModal(' + p.id + ', ' + Boolean(p.requiresPhoto) + ')" class="py-2 rounded-lg bg-gradient-to-r from-gold to-gold-light text-espresso text-xs font-extrabold">Edit</button>' +
+                  '<button type="button" onclick="duplicateHamperProduct(' + p.id + ')" class="py-2 rounded-lg bg-white/10 hover:bg-white/15 text-gold-light text-xs font-bold">Duplicate</button>' +
+                  '<button type="button" onclick="deleteHamperProduct(' + p.id + ')" class="py-2 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-bold">Delete</button>' +
+                '</div>' +
+                '<div class="grid grid-cols-2 gap-1.5">' +
+                  '<button type="button" onclick="toggleHamperVisibility(' + p.id + ')" class="py-1.5 rounded-lg bg-[#211C1A] border border-gold/25 text-[11px] font-bold text-stone-200 hover:border-gold">' +
+                    (isVisible ? '&#128065; Hide from Store' : '&#128065; Show on Store') +
+                  '</button>' +
+                  '<button type="button" onclick="toggleHamperStock(' + p.id + ')" class="py-1.5 rounded-lg bg-[#211C1A] border border-gold/25 text-[11px] font-bold text-stone-200 hover:border-gold">' +
+                    (isInStock ? 'Mark Sold Out' : 'Mark In Stock') +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      };
+
+      window.moveHamperOrder = function (id, direction) {
+        var idx = state.products.findIndex(function (p) { return p.id === id; });
+        if (idx === -1) return;
+        var targetIdx = idx + direction;
+        if (targetIdx < 0 || targetIdx >= state.products.length) return;
+        var temp = state.products[idx];
+        state.products[idx] = state.products[targetIdx];
+        state.products[targetIdx] = temp;
+        persistAll();
+        renderAllStoreViews();
+        refreshAdminWorkspace();
+        notifyToast('Storefront display order updated!');
+      };
+
+      window.toggleHeroSpotlight = function (id) {
+        state.products.forEach(function (p) {
+          p.featured = (p.id === id) ? !p.featured : false;
+        });
+        persistAll();
+        renderAllStoreViews();
+        refreshAdminWorkspace();
+        notifyToast('Hero Spotlight updated live!');
+      };
+
+      window.toggleHamperVisibility = function (id) {
+        var p = state.products.find(function (item) { return item.id === id; });
+        if (!p) return;
+        p.visible = !(p.visible !== false);
+        persistAll();
+        renderAllStoreViews();
+        refreshAdminWorkspace();
+        notifyToast(p.visible ? 'Hamper is now Visible on Store!' : 'Hamper Hidden from Store');
+      };
+
+      window.toggleHamperStock = function (id) {
+        var p = state.products.find(function (item) { return item.id === id; });
+        if (!p) return;
+        p.inStock = !(p.inStock !== false);
+        persistAll();
+        renderAllStoreViews();
+        refreshAdminWorkspace();
+        notifyToast(p.inStock ? 'Marked In Stock!' : 'Marked Sold Out');
+      };
+
+      window.duplicateHamperProduct = function (id) {
+        var orig = state.products.find(function (item) { return item.id === id; });
+        if (!orig) return;
+        var copy = JSON.parse(JSON.stringify(orig));
+        copy.id = Date.now();
+        copy.name = orig.name + ' (Copy)';
+        copy.featured = false;
+        state.products.unshift(copy);
+        persistAll();
+        renderAllStoreViews();
+        refreshAdminWorkspace();
+        notifyToast('Hamper duplicated! Click Edit to customize.');
+      };
+
+      window.deleteHamperProduct = function (id) {
+        state.products = state.products.filter(function (p) { return p.id !== id; });
+        persistAll();
+        renderAllStoreViews();
+        refreshAdminWorkspace();
+        notifyToast('Hamper deleted');
+      };
+
+      // =====================================================================
+      // FULL HAMPER CUSTOMIZER MODAL (Create & Edit Any Hamper)
+      // =====================================================================
+      window.toggleFrameFinishPicker = function () {
+        var checked = document.getElementById('editProdRequiresPhoto').checked;
+        var box = document.getElementById('editFrameFinishesBox');
+        if (checked) {
+          box.classList.remove('hidden');
+          document.getElementById('editProdCategory').value = 'Custom Photo Frame';
+        } else {
+          box.classList.add('hidden');
+        }
+      };
+
+      function renderModalInsideItems() {
+        var container = document.getElementById('editInsideItemsList');
+        if (!container) return;
+        if (!state.modalInsideItems.length) {
+          container.innerHTML = '<p class="text-[11px] text-stone-500 italic">No items listed yet. Add items included inside this hamper below.</p>';
+          return;
+        }
+        container.innerHTML = state.modalInsideItems.map(function (txt, idx) {
+          return (
+            '<div class="flex items-center justify-between gap-2 bg-[#211C1A] border border-gold/25 px-3 py-1.5 rounded-xl text-xs">' +
+              '<span class="text-stone-200">&#10022; ' + esc(txt) + '</span>' +
+              '<button type="button" onclick="removeInsideItemRow(' + idx + ')" class="text-red-400 hover:text-red-300 font-bold text-xs px-1.5">&times;</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      window.addInsideItemRow = function () {
+        var inp = document.getElementById('newInsideItemInput');
+        if (!inp) return;
+        var val = inp.value.trim();
+        if (!val) return;
+        state.modalInsideItems.push(val);
+        inp.value = '';
+        renderModalInsideItems();
+      };
+
+      window.removeInsideItemRow = function (idx) {
+        state.modalInsideItems.splice(idx, 1);
+        renderModalInsideItems();
+      };
+
+      window.openAdminProductModal = function (id, defaultPhotoFlag) {
+        var modal = document.getElementById('adminProductModal');
+        var heading = document.getElementById('prodModalHeading');
+        var p = id ? state.products.find(function (item) { return item.id === id; }) : null;
+
+        if (p) {
+          heading.textContent = p.requiresPhoto ? 'Edit Photo Frame Hamper' : 'Edit Gift Hamper';
+          document.getElementById('editProdId').value = String(p.id);
+          document.getElementById('editProdName').value = p.name;
+          document.getElementById('editProdTagline').value = p.tagline || '';
+          document.getElementById('editProdPrice').value = String(p.price);
+          document.getElementById('editProdMrp').value = String(p.mrp);
+          document.getElementById('editProdBadge').value = p.badge || '';
+          document.getElementById('editProdCategory').value = p.category || (p.requiresPhoto ? 'Custom Photo Frame' : 'Festive');
+          document.getElementById('editProdVisible').value = String(p.visible !== false);
+          document.getElementById('editProdStock').value = String(p.inStock !== false);
+          document.getElementById('editProdRequiresPhoto').checked = Boolean(p.requiresPhoto);
+          document.getElementById('editProdFeatured').checked = Boolean(p.featured);
+          document.getElementById('editProdDesc').value = p.desc || '';
+          document.getElementById('editProdImgUrl').value = p.image || '';
+          document.getElementById('editProdPreview').src = p.image || 'https://placehold.co/200x150/5C1A24/E6C88B?text=Hamper';
+
+          var fins = Array.isArray(p.frameFinishes) && p.frameFinishes.length ? p.frameFinishes : ['Gold Brass', 'Royal Walnut', 'Ivory Pearl'];
+          document.getElementById('finGold').checked = fins.indexOf('Gold Brass') !== -1;
+          document.getElementById('finWalnut').checked = fins.indexOf('Royal Walnut') !== -1;
+          document.getElementById('finIvory').checked = fins.indexOf('Ivory Pearl') !== -1;
+
+          state.modalInsideItems = Array.isArray(p.insideItems) ? p.insideItems.slice() : [];
+        } else {
+          var isPhoto = Boolean(defaultPhotoFlag);
+          heading.textContent = isPhoto ? 'Add New Custom Photo Hamper' : 'Add New Luxury Gift Hamper';
+          document.getElementById('editProdId').value = '';
+          document.getElementById('editProdName').value = '';
+          document.getElementById('editProdTagline').value = '';
+          document.getElementById('editProdPrice').value = isPhoto ? '1999' : '1599';
+          document.getElementById('editProdMrp').value = isPhoto ? '2499' : '1999';
+          document.getElementById('editProdBadge').value = 'New Arrival';
+          document.getElementById('editProdCategory').value = isPhoto ? 'Custom Photo Frame' : 'Festive';
+          document.getElementById('editProdVisible').value = 'true';
+          document.getElementById('editProdStock').value = 'true';
+          document.getElementById('editProdRequiresPhoto').checked = isPhoto;
+          document.getElementById('editProdFeatured').checked = false;
+          document.getElementById('editProdDesc').value = '';
+          document.getElementById('editProdImgUrl').value = '';
+          document.getElementById('editProdPreview').src = 'https://placehold.co/200x150/5C1A24/E6C88B?text=New+Hamper';
+          document.getElementById('finGold').checked = true;
+          document.getElementById('finWalnut').checked = true;
+          document.getElementById('finIvory').checked = true;
+          state.modalInsideItems = isPhoto
+            ? ['Custom Printed Photo Frame', 'Assorted Belgian Truffles', 'Personal Keepsake Greeting Card']
+            : ['Artisanal Gourmet Delicacies', 'Handcrafted Brass Keepsake', 'Luxury Satin Ribbon Box'];
+        }
+
+        document.getElementById('newInsideItemInput').value = '';
+        toggleFrameFinishPicker();
+        renderModalInsideItems();
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      };
+
+      window.handleAdminProductPhoto = function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, 900, 0.80, function (compressedUrl) {
+          document.getElementById('editProdImgUrl').value = compressedUrl;
+          document.getElementById('editProdPreview').src = compressedUrl;
+          notifyToast('Photo uploaded & optimized!');
+        });
+      };
+
+      window.saveAdminProduct = function (e) {
+        if (e) e.preventDefault();
+        var idRaw = document.getElementById('editProdId').value;
+        var requiresPhoto = document.getElementById('editProdRequiresPhoto').checked;
+        var featured = document.getElementById('editProdFeatured').checked;
+
+        var selectedFinishes = [];
+        if (document.getElementById('finGold').checked) selectedFinishes.push('Gold Brass');
+        if (document.getElementById('finWalnut').checked) selectedFinishes.push('Royal Walnut');
+        if (document.getElementById('finIvory').checked) selectedFinishes.push('Ivory Pearl');
+        if (!selectedFinishes.length) selectedFinishes = ['Gold Brass'];
+
+        var payload = {
+          name: document.getElementById('editProdName').value.trim(),
+          tagline: document.getElementById('editProdTagline').value.trim(),
+          price: Math.max(1, Number(document.getElementById('editProdPrice').value) || 999),
+          mrp: Math.max(1, Number(document.getElementById('editProdMrp').value) || 1299),
+          badge: document.getElementById('editProdBadge').value.trim(),
+          category: document.getElementById('editProdCategory').value,
+          visible: document.getElementById('editProdVisible').value === 'true',
+          inStock: document.getElementById('editProdStock').value === 'true',
+          requiresPhoto: requiresPhoto,
+          featured: featured,
+          frameFinishes: requiresPhoto ? selectedFinishes : [],
+          insideItems: state.modalInsideItems.slice(),
+          desc: document.getElementById('editProdDesc').value.trim(),
+          image: document.getElementById('editProdImgUrl').value.trim() || 'https://placehold.co/600x450/5C1A24/E6C88B?text=Uphaar+Hamper'
+        };
+
+        if (featured) {
+          state.products.forEach(function (item) { item.featured = false; });
+        }
+
+        if (idRaw) {
+          var existing = state.products.find(function (item) { return item.id === Number(idRaw); });
+          if (existing) Object.assign(existing, payload);
+        } else {
+          payload.id = Date.now();
+          state.products.unshift(payload);
+        }
+
+        persistAll();
+        closeModal('adminProductModal');
+        renderAllStoreViews();
+        refreshAdminWorkspace();
+        notifyToast('Hamper Saved & Updated Live!');
+      };
+
+      // =====================================================================
+      // ADMIN ORDERS, CUSTOMER PHOTO VIEWER & 4-STAGE DELIVERY TRACKING
+      // =====================================================================
+      window.renderAdminOrders = function (query) {
+        var container = document.getElementById('adminOrdersList');
+        if (!container) return;
+        var q = (query || '').trim().toLowerCase();
+
+        var filtered = !q ? state.orders : state.orders.filter(function (o) {
+          return o.orderId.toLowerCase().indexOf(q) !== -1 ||
+                 o.customerName.toLowerCase().indexOf(q) !== -1 ||
+                 o.utr.toLowerCase().indexOf(q) !== -1 ||
+                 o.phone.indexOf(q) !== -1;
+        });
+
+        if (!filtered.length) {
+          container.innerHTML = '<div class="bg-[#211C1A] border border-gold/25 rounded-2xl p-8 text-center text-xs text-stone-400">No customer orders match your search.</div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map(function (o) {
+          var isApproved = o.status === 'Order Successful';
+          var isRejected = o.status === 'Payment Rejected - Re-verify';
+
+          var stageOptions = DELIVERY_STAGES.map(function (st) {
+            var sel = (o.deliveryStage || 'Order Confirmed & Packed') === st ? 'selected' : '';
+            return '<option value="' + escAttr(st) + '" ' + sel + '>' + esc(st) + '</option>';
+          }).join('');
+
+          var itemsHtml = (o.items || []).map(function (it, idx) {
+            var photoPreview = '';
+            if (it.customPhoto) {
+              photoPreview =
+                '<div class="mt-2 bg-black/50 border border-gold/40 rounded-xl p-2.5 flex items-center gap-3">' +
+                  '<img src="' + escAttr(it.customPhoto) + '" alt="Customer Upload" class="w-16 h-20 rounded-lg object-cover border border-gold/40 shrink-0" />' +
+                  '<div class="flex-1 min-w-0 space-y-1">' +
+                    '<span class="inline-block bg-gold/20 text-gold-light text-[10px] font-extrabold px-2 py-0.5 rounded">&#128247; Customer Uploaded Photo</span>' +
+                    (it.frameFinish ? '<div class="text-[11px] text-amber-200 font-semibold">Frame: ' + esc(it.frameFinish) + (it.occasion ? (' (' + esc(it.occasion) + ')') : '') + '</div>' : '') +
+                    (it.customCaption ? '<p class="text-xs italic text-stone-200 truncate">"' + esc(it.customCaption) + '"</p>' : '') +
+                    '<div class="flex flex-wrap gap-2 pt-1">' +
+                      '<button type="button" onclick="openAdminPhotoLightbox(\'' + escAttr(o.orderId) + '\', ' + idx + ')" class="px-2.5 py-1 rounded-lg bg-gold text-espresso text-[11px] font-extrabold">View Full Photo</button>' +
+                      '<a href="' + escAttr(it.customPhoto) + '" download="' + escAttr(o.orderId) + '-photo.jpg" class="px-2.5 py-1 rounded-lg bg-white/10 text-gold-light text-[11px] font-bold">Download Photo</a>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>';
+            }
+            return (
+              '<div class="text-xs text-stone-200">' +
+                '<div>&bull; <strong>' + esc(it.name) + '</strong> &times; ' + it.qty + ' (' + formatINR(it.price * it.qty) + ')</div>' +
+                photoPreview +
+              '</div>'
+            );
+          }).join('');
+
+          return (
+            '<div class="bg-[#211C1A] border ' + (isApproved ? 'border-emerald-500/50' : (isRejected ? 'border-red-500/40' : 'border-amber-400/50')) + ' rounded-2xl p-4 sm:p-5 space-y-4">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gold/20">' +
+                '<div>' +
+                  '<strong class="text-gold-light text-base">#' + esc(o.orderId) + '</strong>' +
+                  '<span class="text-xs text-stone-400 ml-2">' + esc(o.createdAt) + '</span>' +
+                '</div>' +
+                '<span class="px-3 py-1 rounded-full text-xs font-extrabold ' +
+                  (isApproved ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' :
+                    (isRejected ? 'bg-red-500/20 text-red-300 border border-red-400/40' : 'bg-amber-400/20 text-amber-300 border border-amber-400/40')) + '">' +
+                  (isApproved ? '&#10003; Order Successful' : esc(o.status)) +
+                '</span>' +
+              '</div>' +
+
+              '<div class="grid grid-cols-1 md:grid-cols-12 gap-4">' +
+                '<div class="md:col-span-6 space-y-2 text-xs">' +
+                  '<div><span class="text-stone-400">Customer:</span> <strong>' + esc(o.customerName) + '</strong> (' + esc(o.phone) + ')</div>' +
+                  '<div><span class="text-stone-400">Address:</span> ' + esc(o.address) + '</div>' +
+                  '<div class="bg-[#141110] px-3 py-2 rounded-xl border border-gold/25 flex items-center justify-between">' +
+                    '<span>UTR ID: <strong class="font-mono text-gold-light text-sm">' + esc(o.utr) + '</strong></span>' +
+                    '<span>Amount: <strong class="text-white text-sm">' + formatINR(o.total) + '</strong></span>' +
+                  '</div>' +
+                  '<div class="space-y-1.5 pt-1">' + itemsHtml + '</div>' +
+                '</div>' +
+
+                '<div class="md:col-span-6 bg-[#141110] rounded-2xl p-3.5 border border-gold/25 space-y-3">' +
+                  '<div class="text-[11px] font-extrabold uppercase tracking-wider text-gold-light">Payment Approval &amp; Delivery Tracking</div>' +
+
+                  '<div class="flex flex-wrap gap-2">' +
+                    (!isApproved
+                      ? '<button type="button" onclick="adminVerifyOrderPayment(\'' + escAttr(o.orderId) + '\', true)" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow">&#10003; Verify Payment &amp; Mark Order Successful</button>'
+                      : '<button type="button" onclick="adminVerifyOrderPayment(\'' + escAttr(o.orderId) + '\', false)" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 text-xs font-bold">Revert to Pending</button>') +
+                    (!isRejected
+                      ? '<button type="button" onclick="adminRejectOrderPayment(\'' + escAttr(o.orderId) + '\')" class="px-3 py-2 rounded-xl bg-red-500/20 text-red-300 text-xs font-bold">Reject UTR</button>'
+                      : '') +
+                  '</div>' +
+
+                  '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-gold/20">' +
+                    '<div>' +
+                      '<label class="block text-[10px] font-bold uppercase text-stone-400 mb-1">Delivery Stage</label>' +
+                      '<select id="trkStage-' + escAttr(o.orderId) + '" class="w-full px-2.5 py-2 rounded-xl bg-[#211C1A] border border-gold/30 text-xs text-white">' + stageOptions + '</select>' +
+                    '</div>' +
+                    '<div>' +
+                      '<label class="block text-[10px] font-bold uppercase text-stone-400 mb-1">Courier Partner</label>' +
+                      '<input type="text" id="trkCourier-' + escAttr(o.orderId) + '" value="' + escAttr(o.courierName || '') + '" placeholder="e.g. BlueDart / Delhivery" class="w-full px-2.5 py-2 rounded-xl bg-[#211C1A] border border-gold/30 text-xs text-white" />' +
+                    '</div>' +
+                  '</div>' +
+
+                  '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+                    '<div>' +
+                      '<label class="block text-[10px] font-bold uppercase text-stone-400 mb-1">AWB / Tracking ID</label>' +
+                      '<input type="text" id="trkId-' + escAttr(o.orderId) + '" value="' + escAttr(o.trackingId || '') + '" placeholder="e.g. BD98412041" class="w-full px-2.5 py-2 rounded-xl bg-[#211C1A] border border-gold/30 text-xs text-white font-mono" />' +
+                    '</div>' +
+                    '<div>' +
+                      '<label class="block text-[10px] font-bold uppercase text-stone-400 mb-1">Live Customer Note</label>' +
+                      '<input type="text" id="trkNote-' + escAttr(o.orderId) + '" value="' + escAttr(o.trackingNote || '') + '" placeholder="e.g. Dispatched from Jaipur studio" class="w-full px-2.5 py-2 rounded-xl bg-[#211C1A] border border-gold/30 text-xs text-white" />' +
+                    '</div>' +
+                  '</div>' +
+
+                  '<button type="button" onclick="saveOrderTrackingUpdate(\'' + escAttr(o.orderId) + '\')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-gold to-gold-light text-espresso text-xs font-extrabold">' +
+                    'Update Delivery Tracking Live' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      };
+
+      window.openAdminPhotoLightbox = function (orderId, itemIdx) {
+        var o = state.orders.find(function (ord) { return ord.orderId === orderId; });
+        if (!o || !o.items || !o.items[itemIdx] || !o.items[itemIdx].customPhoto) return;
+        var it = o.items[itemIdx];
+        document.getElementById('lightboxTitle').textContent = 'Order #' + o.orderId + ' — ' + o.customerName;
+        document.getElementById('lightboxImg').src = it.customPhoto;
+        document.getElementById('lightboxCaption').textContent = (it.frameFinish ? ('Frame: ' + it.frameFinish + ' | ') : '') + (it.customCaption ? ('"' + it.customCaption + '"') : 'No frame caption');
+        var dl = document.getElementById('lightboxDownloadBtn');
+        dl.href = it.customPhoto;
+        dl.setAttribute('download', o.orderId + '-customer-photo.jpg');
+
+        var lb = document.getElementById('adminPhotoLightbox');
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
+      };
+
+      window.adminVerifyOrderPayment = function (orderId, approve) {
+        var o = state.orders.find(function (ord) { return ord.orderId === orderId; });
+        if (!o) return;
+        o.status = approve ? 'Order Successful' : 'Payment Verification Pending';
+        if (approve && (!o.trackingNote || o.trackingNote.indexOf('Awaiting') !== -1)) {
+          o.deliveryStage = 'Order Confirmed & Packed';
+          o.trackingNote = 'Payment verified! Your hamper & photo frame are being handcrafted.';
+        }
+        persistAll();
+        syncOrderToCloud(o);
+        refreshAdminWorkspace();
+        notifyToast(approve ? ('Order #' + orderId + ' marked Order Successful!') : ('Order #' + orderId + ' reverted to Pending'));
+      };
+
+      window.adminRejectOrderPayment = function (orderId) {
+        var o = state.orders.find(function (ord) { return ord.orderId === orderId; });
+        if (!o) return;
+        o.status = 'Payment Rejected - Re-verify';
+        persistAll();
+        syncOrderToCloud(o);
+        refreshAdminWorkspace();
+        notifyToast('Order #' + orderId + ' marked for UTR re-verification');
+      };
+
+      window.saveOrderTrackingUpdate = function (orderId) {
+        var o = state.orders.find(function (ord) { return ord.orderId === orderId; });
+        if (!o) return;
+        o.deliveryStage = document.getElementById('trkStage-' + orderId).value;
+        o.courierName = document.getElementById('trkCourier-' + orderId).value.trim();
+        o.trackingId = document.getElementById('trkId-' + orderId).value.trim();
+        o.trackingNote = document.getElementById('trkNote-' + orderId).value.trim();
+        persistAll();
+        syncOrderToCloud(o);
+        refreshAdminWorkspace();
+        notifyToast('Delivery tracking updated live for #' + orderId + '!');
+      };
+
+      // =====================================================================
+      // ADMIN SETTINGS TAB (UPI QR, SUPPORT CARD, PIN, FIREBASE CLOUD)
+      // =====================================================================
+      function loadSettingsIntoForm() {
+        var c = state.config;
+        var elMerchant = document.getElementById('setMerchantName');
+        if (!elMerchant) return;
+
+        elMerchant.value = c.merchantName || 'Uphaar & Co.';
+        document.getElementById('setUpiId').value = c.upiId || 'uphaar@upi';
+        document.getElementById('setAdminPin').value = c.adminPin || '1234';
+        document.getElementById('setQrUrlInput').value = (c.customQrImage && c.customQrImage.indexOf('http') === 0) ? c.customQrImage : '';
+        document.getElementById('setFirebaseConfig').value = c.firebaseConfigStr || '';
+
+        document.getElementById('setAnnouncementText').value = c.announcementText || '';
+        document.getElementById('setHeaderTagline').value = c.headerTagline || '';
+        document.getElementById('setSupTitle').value = c.supportTitle || '';
+        document.getElementById('setSupSubtitle').value = c.supportSubtitle || '';
+        document.getElementById('setSupWhatsapp').value = c.supportWhatsapp || '';
+        document.getElementById('setSupPhone').value = c.supportPhone || '';
+        document.getElementById('setSupEmail').value = c.supportEmail || '';
+        document.getElementById('setSupMessage').value = c.supportMessage || '';
+
+        var rmBtn = document.getElementById('removeQrBtn');
+        if (rmBtn) {
+          if (c.customQrImage) rmBtn.classList.remove('hidden');
+          else rmBtn.classList.add('hidden');
+        }
+        window.previewSettingsQr();
+      }
+
+      window.previewSettingsQr = function () {
+        var box = document.getElementById('settingsQrPreviewBox');
+        var cap = document.getElementById('settingsQrCaption');
+        if (!box) return;
+        var upi = (document.getElementById('setUpiId').value || '').trim() || 'uphaar@upi';
+        var merchant = (document.getElementById('setMerchantName').value || '').trim() || 'Uphaar & Co.';
+        if (cap) cap.textContent = upi;
+
+        if (state.config.customQrImage) {
+          box.innerHTML = '<img src="' + escAttr(state.config.customQrImage) + '" alt="Custom UPI QR" class="w-full h-full object-contain rounded-lg" />';
+          return;
+        }
+        var uri = 'upi://pay?pa=' + encodeURIComponent(upi) + '&pn=' + encodeURIComponent(merchant) + '&cu=INR';
+        box.innerHTML = buildUpiQrSvg(uri, 156);
+      };
+
+      window.uploadAdminQrFile = function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, 600, 0.85, function (compressedUrl) {
+          state.config.customQrImage = compressedUrl;
+          persistAll();
+          document.getElementById('removeQrBtn').classList.remove('hidden');
+          window.previewSettingsQr();
+          notifyToast('Custom UPI QR image uploaded!');
+        });
+      };
+
+      window.applyAdminQrUrl = function (url) {
+        var clean = (url || '').trim();
+        state.config.customQrImage = clean;
+        var rmBtn = document.getElementById('removeQrBtn');
+        if (rmBtn) {
+          if (clean) rmBtn.classList.remove('hidden');
+          else rmBtn.classList.add('hidden');
+        }
+        window.previewSettingsQr();
+      };
+
+      window.clearAdminQrFile = function () {
+        state.config.customQrImage = '';
+        var fileInput = document.getElementById('setQrFileInput');
+        if (fileInput) fileInput.value = '';
+        var urlInput = document.getElementById('setQrUrlInput');
+        if (urlInput) urlInput.value = '';
+        document.getElementById('removeQrBtn').classList.add('hidden');
+        persistAll();
+        window.previewSettingsQr();
+        notifyToast('Switched back to dynamic UPI QR');
+      };
+
+      window.savePaymentSettings = function () {
+        var merchant = (document.getElementById('setMerchantName').value || '').trim() || 'Uphaar & Co.';
+        var upi = (document.getElementById('setUpiId').value || '').trim() || 'uphaar@upi';
+        var pin = (document.getElementById('setAdminPin').value || '').trim();
+        if (pin.length < 4 || pin.length > 6 || !/^\d+$/.test(pin)) {
+          notifyToast('Admin PIN must be 4 to 6 digits');
+          return;
+        }
+        state.config.merchantName = merchant;
+        state.config.upiId = upi;
+        state.config.adminPin = pin;
+        persistAll();
+        refreshAdminWorkspace();
+        notifyToast('UPI QR & Admin PIN Saved!');
+      };
+
+      window.saveFirebaseConfig = function () {
+        var raw = (document.getElementById('setFirebaseConfig').value || '').trim();
+        if (raw) {
+          try {
+            var parsed = JSON.parse(raw);
+            if (!parsed.apiKey || !parsed.projectId) {
+              notifyToast('Invalid Firebase JSON: missing apiKey or projectId');
+              return;
+            }
+          } catch (e) {
+            notifyToast('Please paste valid JSON format for Firebase config');
+            return;
+          }
+        }
+        state.config.firebaseConfigStr = raw;
+        persistAll();
+        initFirebaseIfConfigured();
+        notifyToast(raw ? 'Firebase Cloud Sync Connected!' : 'Firebase Cloud Config Cleared');
+      };
+
+      window.saveSupportSettings = function () {
+        state.config.announcementText = (document.getElementById('setAnnouncementText').value || '').trim() || DEFAULT_CONFIG.announcementText;
+        state.config.headerTagline = (document.getElementById('setHeaderTagline').value || '').trim() || DEFAULT_CONFIG.headerTagline;
+        state.config.supportTitle = (document.getElementById('setSupTitle').value || '').trim() || DEFAULT_CONFIG.supportTitle;
+        state.config.supportSubtitle = (document.getElementById('setSupSubtitle').value || '').trim() || DEFAULT_CONFIG.supportSubtitle;
+        state.config.supportWhatsapp = (document.getElementById('setSupWhatsapp').value || '').trim() || DEFAULT_CONFIG.supportWhatsapp;
+        state.config.supportPhone = (document.getElementById('setSupPhone').value || '').trim() || DEFAULT_CONFIG.supportPhone;
+        state.config.supportEmail = (document.getElementById('setSupEmail').value || '').trim() || DEFAULT_CONFIG.supportEmail;
+        state.config.supportMessage = (document.getElementById('setSupMessage').value || '').trim() || DEFAULT_CONFIG.supportMessage;
+        persistAll();
+        renderStoreBrandingAndSupport();
+        notifyToast('Store Branding & Customer Support Card Updated Live!');
+      };
+
+      // =====================================================================
+      // STOREFRONT RENDERERS (Hero Spotlight, Photo Hampers, Catalog)
+      // =====================================================================
+      var CATEGORIES = ['All Hampers', 'Festive', 'Wedding', 'Corporate', 'Birthday'];
+
+      function renderAllStoreViews() {
+        renderHeroSpotlight();
+        renderPhotoHampersShowcase();
+        renderCategoryPills();
+        renderStoreCatalog();
+        renderStoreBrandingAndSupport();
+      }
+
+      function renderHeroSpotlight() {
+        var box = document.getElementById('heroSpotlightCard');
+        if (!box) return;
+        var visibleList = state.products.filter(function (p) { return p.visible !== false; });
+        var p = visibleList.find(function (item) { return item.featured; }) || visibleList[0];
+        if (!p) {
+          box.innerHTML = '';
+          return;
+        }
+        var btnHtml = p.requiresPhoto
+          ? '<button type="button" onclick="openPhotoCustomizer(' + p.id + ')" class="shrink-0 px-4 py-2.5 rounded-xl bg-gold text-espresso font-extrabold text-xs sm:text-sm hover:bg-gold-light transition shadow">&#128247; Upload Photo ' + formatINR(p.price) + '</button>'
+          : '<button type="button" onclick="addStandardProductToCart(' + p.id + ')" class="shrink-0 px-4 py-2.5 rounded-xl bg-gold text-espresso font-extrabold text-xs sm:text-sm hover:bg-gold-light transition shadow">+ Add ' + formatINR(p.price) + '</button>';
+
+        box.innerHTML =
+          '<div class="bg-white/10 backdrop-blur-sm border border-gold/40 rounded-3xl p-4 shadow-2xl">' +
+            '<div class="aspect-4/3 rounded-2xl overflow-hidden bg-espresso relative cursor-pointer" onclick="openProductDetailModal(' + p.id + ')">' +
+              '<img src="' + escAttr(p.image) + '" onerror="this.src=\'https://placehold.co/800x600/5C1A24/E6C88B?text=Uphaar+Hamper\'" alt="' + escAttr(p.name) + '" class="w-full h-full object-cover" />' +
+              '<span class="absolute top-3 left-3 bg-espresso/90 text-gold-light text-[11px] font-extrabold px-3 py-1 rounded-full border border-gold/40">' +
+                (p.badge ? ('&#10024; ' + esc(p.badge)) : '&#9733; Featured Spotlight') +
+              '</span>' +
+            '</div>' +
+            '<div class="mt-4 flex items-center justify-between gap-3">' +
+              '<div class="min-w-0">' +
+                '<h2 class="font-serif text-xl sm:text-2xl font-bold text-white truncate">' + esc(p.name) + '</h2>' +
+                '<p class="text-xs text-white/75 mt-0.5 truncate">' + esc(p.tagline || p.desc) + '</p>' +
+              '</div>' +
+              btnHtml +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderPhotoHampersShowcase() {
+        var grid = document.getElementById('photoHamperGrid');
+        if (!grid) return;
+        var photoProducts = state.products.filter(function (p) {
+          return Boolean(p.requiresPhoto) && p.visible !== false;
+        });
+
+        if (!photoProducts.length) {
+          grid.innerHTML = '<div class="col-span-full bg-white rounded-3xl border border-[#E5DDD0] p-8 text-center text-sm text-stone-500">New custom photo frame hampers arriving soon!</div>';
+          return;
+        }
+
+        grid.innerHTML = photoProducts.map(function (p) {
+          var available = p.inStock !== false;
+          var disc = calcDiscountPct(p.price, p.mrp);
+          var insideHtml = Array.isArray(p.insideItems) && p.insideItems.length
+            ? '<ul class="mt-2.5 space-y-1 text-[11px] text-stone-600">' +
+                p.insideItems.slice(0, 3).map(function (it) {
+                  return '<li class="flex items-center gap-1.5"><span class="text-gold-dark font-bold">&#10022;</span><span class="truncate">' + esc(it) + '</span></li>';
+                }).join('') +
+              '</ul>'
+            : '';
+
+          return (
+            '<article class="bg-white rounded-3xl border-2 border-gold/40 overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col">' +
+              '<div class="relative aspect-4/3 bg-ivory-soft overflow-hidden cursor-pointer" onclick="openProductDetailModal(' + p.id + ')">' +
+                '<img src="' + escAttr(p.image) + '" onerror="this.src=\'https://placehold.co/600x450/5C1A24/E6C88B?text=Photo+Hamper\'" alt="' + escAttr(p.name) + '" class="w-full h-full object-cover ' + (!available ? 'opacity-60 grayscale' : '') + '" />' +
+                '<div class="absolute top-3 left-3 flex flex-wrap gap-1.5">' +
+                  '<span class="bg-maroon text-gold-light text-[10px] font-extrabold px-3 py-1 rounded-full border border-gold/50 shadow">&#128247; Custom Photo Frame</span>' +
+                  (p.badge ? '<span class="bg-espresso/90 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow">' + esc(p.badge) + '</span>' : '') +
+                '</div>' +
+                (disc > 0 ? '<span class="absolute bottom-3 right-3 bg-emerald-700 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow">' + disc + '% OFF</span>' : '') +
+              '</div>' +
+
+              '<div class="p-5 flex-1 flex flex-col justify-between gap-4">' +
+                '<div>' +
+                  '<div class="flex items-center justify-between text-[11px] font-bold text-gold-dark mb-1">' +
+                    '<span>' + esc(p.tagline || 'Personalized Photo Keepsake') + '</span>' +
+                    '<button type="button" onclick="openProductDetailModal(' + p.id + ')" class="text-maroon underline">Inside Items</button>' +
+                  '</div>' +
+                  '<h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso leading-snug cursor-pointer hover:text-maroon" onclick="openProductDetailModal(' + p.id + ')">' + esc(p.name) + '</h3>' +
+                  insideHtml +
+                '</div>' +
+
+                '<div class="pt-3 border-t border-ivory-soft flex items-center justify-between gap-2">' +
+                  '<div>' +
+                    '<span class="font-serif text-2xl font-bold text-maroon">' + formatINR(p.price) + '</span>' +
+                    '<span class="text-xs text-stone-400 line-through ml-1">' + formatINR(p.mrp) + '</span>' +
+                  '</div>' +
+                  (available
+                    ? '<button type="button" onclick="openPhotoCustomizer(' + p.id + ')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold to-gold-light text-espresso text-xs font-extrabold hover:brightness-105 transition shadow">&#128247; Upload Photo</button>'
+                    : '<span class="px-3 py-2 rounded-xl bg-stone-200 text-stone-500 text-xs font-bold">Sold Out</span>') +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function renderCategoryPills() {
+        var bar = document.getElementById('categoryFilterBar');
+        if (!bar) return;
+        bar.innerHTML = CATEGORIES.map(function (cat) {
+          var active = state.activeCategory === cat;
+          var cls = active
+            ? 'bg-espresso text-gold-light border-espresso shadow-xs'
+            : 'bg-ivory text-espresso border-[#DFD5C5] hover:border-maroon';
+          return '<button type="button" onclick="filterByCategory(\'' + escAttr(cat) + '\')" class="px-4 py-2 rounded-full text-xs font-bold border whitespace-nowrap transition ' + cls + '">' + esc(cat) + '</button>';
+        }).join('');
+      }
+
+      window.filterByCategory = function (cat) {
+        state.activeCategory = cat;
+        renderCategoryPills();
+        renderStoreCatalog();
+      };
+
+      window.syncStoreSearch = function (val) {
+        state.searchQuery = (val || '').trim().toLowerCase();
+        var h = document.getElementById('headerSearchInput');
+        var m = document.getElementById('mobileSearchInput');
+        if (h && h.value !== val) h.value = val;
+        if (m && m.value !== val) m.value = val;
+        renderStoreCatalog();
+      };
+
+      window.resetStoreFilters = function () {
+        state.activeCategory = 'All Hampers';
+        state.searchQuery = '';
+        var h = document.getElementById('headerSearchInput');
+        var m = document.getElementById('mobileSearchInput');
+        if (h) h.value = '';
+        if (m) m.value = '';
+        renderCategoryPills();
+        renderStoreCatalog();
+      };
+
+      function renderStoreCatalog() {
+        var grid = document.getElementById('storeProductGrid');
+        var emptyBox = document.getElementById('emptyStoreBox');
+        var countLabel = document.getElementById('storeCatalogCountLabel');
+        if (!grid) return;
+
+        var filtered = state.products.filter(function (p) {
+          if (p.visible === false) return false;
+          if (p.requiresPhoto && state.activeCategory === 'All Hampers' && !state.searchQuery) return false;
+          var catMatch = state.activeCategory === 'All Hampers' || p.category === state.activeCategory;
+          var searchMatch = !state.searchQuery ||
+            p.name.toLowerCase().indexOf(state.searchQuery) !== -1 ||
+            (p.tagline || '').toLowerCase().indexOf(state.searchQuery) !== -1 ||
+            p.desc.toLowerCase().indexOf(state.searchQuery) !== -1 ||
+            p.category.toLowerCase().indexOf(state.searchQuery) !== -1;
+          return catMatch && searchMatch;
+        });
+
+        if (countLabel) {
+          countLabel.textContent = filtered.length + (filtered.length === 1 ? ' luxury hamper' : ' luxury hampers');
+        }
+
+        if (!filtered.length) {
+          grid.innerHTML = '';
+          emptyBox.classList.remove('hidden');
+          return;
+        }
+
+        emptyBox.classList.add('hidden');
+        grid.innerHTML = filtered.map(function (p) {
+          var available = p.inStock !== false;
+          var disc = calcDiscountPct(p.price, p.mrp);
+          var actionButton = !available
+            ? '<span class="px-3 py-2 rounded-xl bg-stone-200 text-stone-500 text-xs font-bold">Sold Out</span>'
+            : (p.requiresPhoto
+              ? '<button type="button" onclick="openPhotoCustomizer(' + p.id + ')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-gold to-gold-light text-espresso text-xs font-extrabold shadow-xs">&#128247; Personalize</button>'
+              : '<button type="button" onclick="addStandardProductToCart(' + p.id + ')" class="px-4 py-2 rounded-xl bg-espresso text-white text-xs font-bold hover:bg-maroon transition">+ Add to Bag</button>');
+
+          return (
+            '<article class="bg-white rounded-3xl border border-[#E5DDD0] overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col">' +
+              '<div class="relative aspect-4/3 bg-ivory-soft overflow-hidden cursor-pointer" onclick="openProductDetailModal(' + p.id + ')">' +
+                '<img src="' + escAttr(p.image) + '" onerror="this.src=\'https://placehold.co/600x450/FAF7F2/5C1A24?text=Uphaar+Hamper\'" alt="' + escAttr(p.name) + '" class="w-full h-full object-cover ' + (!available ? 'opacity-60 grayscale' : '') + '" />' +
+                (p.badge ? '<span class="absolute top-3 left-3 bg-white/95 text-maroon text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-xs">' + esc(p.badge) + '</span>' : '') +
+                (disc > 0 ? '<span class="absolute bottom-3 right-3 bg-emerald-700 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">' + disc + '% OFF</span>' : '') +
+              '</div>' +
+
+              '<div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">' +
+                '<div>' +
+                  '<div class="flex items-center justify-between text-[11px] font-bold text-gold-dark mb-1">' +
+                    '<span>' + esc(p.category) + '</span>' +
+                    '<button type="button" onclick="openProductDetailModal(' + p.id + ')" class="text-maroon hover:underline">View Contents</button>' +
+                  '</div>' +
+                  '<h3 class="font-serif text-xl font-bold text-espresso leading-snug cursor-pointer hover:text-maroon" onclick="openProductDetailModal(' + p.id + ')">' + esc(p.name) + '</h3>' +
+                  '<p class="text-xs text-stone-500 mt-1 line-clamp-2">' + esc(p.tagline || p.desc) + '</p>' +
+                '</div>' +
+
+                '<div class="pt-3 border-t border-ivory-soft flex items-center justify-between gap-2">' +
+                  '<div>' +
+                    '<span class="font-serif text-2xl font-bold text-maroon">' + formatINR(p.price) + '</span>' +
+                    '<span class="text-xs text-stone-400 line-through ml-1">' + formatINR(p.mrp) + '</span>' +
+                  '</div>' +
+                  actionButton +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      // Product Detail & Inside-Items Viewer Modal
+      window.openProductDetailModal = function (id) {
+        var p = state.products.find(function (item) { return item.id === id; });
+        if (!p) return;
+
+        document.getElementById('detailCatBadge').textContent = p.category + (p.badge ? (' • ' + p.badge) : '');
+        document.getElementById('detailTitle').textContent = p.name;
+
+        var itemsList = Array.isArray(p.insideItems) && p.insideItems.length
+          ? '<div class="bg-ivory rounded-2xl p-4 border border-[#E5DDD0] space-y-2">' +
+              '<div class="text-xs font-extrabold uppercase tracking-wider text-maroon">What\'s Inside This Hamper</div>' +
+              '<ul class="space-y-1.5 text-xs sm:text-sm text-espresso">' +
+                p.insideItems.map(function (it) {
+                  return '<li class="flex items-center gap-2"><span class="text-gold-dark font-bold">&#10022;</span><span>' + esc(it) + '</span></li>';
+                }).join('') +
+              '</ul>' +
+            '</div>'
+          : '';
+
+        var cta = p.inStock === false
+          ? '<span class="px-5 py-3 rounded-xl bg-stone-200 text-stone-500 text-xs font-bold">Currently Sold Out</span>'
+          : (p.requiresPhoto
+            ? '<button type="button" onclick="closeModal(\'productDetailModal\');openPhotoCustomizer(' + p.id + ')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-gold to-gold-light text-espresso font-extrabold text-sm shadow">&#128247; Upload Photo &amp; Personalize</button>'
+            : '<button type="button" onclick="addStandardProductToCart(' + p.id + ');closeModal(\'productDetailModal\')" class="px-6 py-3.5 rounded-2xl bg-espresso text-white font-extrabold text-sm hover:bg-maroon transition">+ Add Hamper to Gift Bag</button>');
+
+        document.getElementById('productDetailBody').innerHTML =
+          '<div class="aspect-4/3 rounded-2xl overflow-hidden bg-ivory-soft border border-[#E5DDD0]">' +
+            '<img src="' + escAttr(p.image) + '" onerror="this.src=\'https://placehold.co/800x600/5C1A24/E6C88B?text=Uphaar+Hamper\'" alt="' + escAttr(p.name) + '" class="w-full h-full object-cover" />' +
+          '</div>' +
+          (p.tagline ? '<p class="text-xs font-extrabold uppercase tracking-wider text-gold-dark">' + esc(p.tagline) + '</p>' : '') +
+          '<p class="text-sm text-stone-600 leading-relaxed">' + esc(p.desc) + '</p>' +
+          itemsList +
+          '<div class="pt-3 border-t border-[#E5DDD0] flex items-center justify-between gap-3 flex-wrap">' +
+            '<div>' +
+              '<span class="font-serif text-3xl font-bold text-maroon">' + formatINR(p.price) + '</span>' +
+              '<span class="text-sm text-stone-400 line-through ml-1.5">' + formatINR(p.mrp) + '</span>' +
+            '</div>' +
+            cta +
+          '</div>';
+
+        var modal = document.getElementById('productDetailModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      };
+
+      // Photo Frame Customizer Modal
+      window.openPhotoCustomizer = function (productId) {
+        var p = state.products.find(function (item) { return item.id === productId; });
+        if (!p) return;
+
+        state.activePhotoProductId = productId;
+        state.uploadedPhotoDataUrl = '';
+
+        document.getElementById('photoModalProductTitle').textContent = p.name;
+        document.getElementById('photoModalPrice').textContent = formatINR(p.price);
+        document.getElementById('customerPhotoInput').value = '';
+        document.getElementById('customerPhotoCaption').value = '';
+
+        var finSel = document.getElementById('customerFrameFinish');
+        var allowed = Array.isArray(p.frameFinishes) && p.frameFinishes.length ? p.frameFinishes : ['Gold Brass', 'Royal Walnut', 'Ivory Pearl'];
+        finSel.innerHTML = allowed.map(function (f) {
+          return '<option value="' + escAttr(f) + '">' + esc(f) + '</option>';
+        }).join('');
+        updatePhotoFrameFinish(allowed[0]);
+
+        document.getElementById('photoFileLabel').textContent = 'Tap to Choose Photo from Phone / PC';
+        document.getElementById('photoRequiredError').classList.add('hidden');
+        document.getElementById('photoLivePreviewImg').classList.add('hidden');
+        document.getElementById('photoLivePlaceholder').classList.remove('hidden');
+        document.getElementById('photoLiveCaptionPreview').textContent = '"With Warmest Wishes"';
+
+        var modal = document.getElementById('photoCustomizerModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      };
+
+      window.updatePhotoFrameFinish = function (finish) {
+        var borderEl = document.getElementById('photoFrameOuterBorder');
+        var badgeEl = document.getElementById('photoFrameBadgeText');
+        if (!borderEl || !badgeEl) return;
+        badgeEl.textContent = 'Live ' + finish + ' Frame Preview';
+        if (finish === 'Royal Walnut') {
+          borderEl.className = 'mx-auto w-52 h-60 rounded-2xl p-2.5 bg-gradient-to-br from-[#5A3524] via-[#3B2014] to-[#24120A] shadow-2xl transition-all';
+        } else if (finish === 'Ivory Pearl') {
+          borderEl.className = 'mx-auto w-52 h-60 rounded-2xl p-2.5 bg-gradient-to-br from-[#FFFFFF] via-[#F2ECE2] to-[#D8CBB8] shadow-2xl transition-all';
+        } else {
+          borderEl.className = 'mx-auto w-52 h-60 rounded-2xl p-2.5 bg-gradient-to-br from-gold-light via-gold to-gold-dark shadow-2xl transition-all';
+        }
+      };
+
+      window.handleCustomerPhotoUpload = function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, 900, 0.82, function (compressedUrl) {
+          state.uploadedPhotoDataUrl = compressedUrl;
+          var imgEl = document.getElementById('photoLivePreviewImg');
+          imgEl.src = compressedUrl;
+          imgEl.classList.remove('hidden');
+          document.getElementById('photoLivePlaceholder').classList.add('hidden');
+          document.getElementById('photoFileLabel').textContent = 'Selected: ' + file.name;
+          document.getElementById('photoRequiredError').classList.add('hidden');
+        });
+      };
+
+      window.updatePhotoCaptionLive = function (text) {
+        var clean = (text || '').trim();
+        document.getElementById('photoLiveCaptionPreview').textContent = clean ? ('"' + clean + '"') : '"With Warmest Wishes"';
+      };
+
+      window.confirmPhotoHamperToCart = function () {
+        if (!state.uploadedPhotoDataUrl) {
+          document.getElementById('photoRequiredError').classList.remove('hidden');
+          return;
+        }
+        var p = state.products.find(function (item) { return item.id === state.activePhotoProductId; });
+        if (!p) return;
+        var caption = (document.getElementById('customerPhotoCaption').value || '').trim();
+        var frameFinish = document.getElementById('customerFrameFinish').value;
+        var occasion = document.getElementById('customerPhotoOccasion').value;
+
+        state.cart.push({
+          cartKey: 'photo-' + p.id + '-' + Date.now(),
+          productId: p.id,
+          name: p.name,
+          price: p.price,
+          image: p.image,
+          desc: frameFinish + ' Frame (' + occasion + ')' + (caption ? (' | Note: "' + caption + '"') : ''),
+          customPhoto: state.uploadedPhotoDataUrl,
+          customCaption: caption,
+          frameFinish: frameFinish,
+          occasion: occasion,
+          qty: 1
+        });
+
+        closeModal('photoCustomizerModal');
+        renderCartDrawer();
+        toggleCartDrawer(true);
+        notifyToast('Photo Hamper added to Gift Bag!');
+      };
+
+      // Branding & Customer Support Renderer
+      function renderStoreBrandingAndSupport() {
+        var c = state.config;
+        var ann = document.getElementById('storeAnnouncementBar');
+        if (ann && c.announcementText) ann.textContent = c.announcementText;
+
+        var tag = document.getElementById('headerTaglineText');
+        if (tag && c.headerTagline) tag.textContent = c.headerTagline;
+
+        document.getElementById('storeSupportTitle').textContent = c.supportTitle;
+        document.getElementById('storeSupportSubtitle').textContent = c.supportSubtitle;
+        document.getElementById('storeSupportWhatsappText').textContent = c.supportWhatsapp;
+        document.getElementById('storeSupportPhoneText').textContent = c.supportPhone;
+        document.getElementById('storeSupportEmailText').textContent = c.supportEmail;
+
+        var cleanDigits = String(c.supportWhatsapp || '').replace(/\D/g, '');
+        if (cleanDigits.length === 10) cleanDigits = '91' + cleanDigits;
+        document.getElementById('storeWhatsappLink').href = 'https://wa.me/' + (cleanDigits || '919876543210') + '?text=' + encodeURIComponent(c.supportMessage || '');
+        document.getElementById('storeCallLink').href = 'tel:' + String(c.supportPhone || '').replace(/\s+/g, '');
+        document.getElementById('storeEmailLink').href = 'mailto:' + (c.supportEmail || 'care@uphaarandco.in');
+      }
+
+      // =====================================================================
+      // SHOPPING CART, UPI QR CHECKOUT & ORDER TRACKER
+      // =====================================================================
+      window.addStandardProductToCart = function (productId) {
+        var p = state.products.find(function (item) { return item.id === productId; });
+        if (!p || p.inStock === false) return;
+        var existing = state.cart.find(function (c) { return c.productId === productId && !c.customPhoto; });
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({
+            cartKey: 'std-' + p.id,
+            productId: p.id,
+            name: p.name,
+            price: p.price,
+            image: p.image,
+            desc: p.tagline || p.desc,
+            customPhoto: '',
+            customCaption: '',
+            qty: 1
+          });
+        }
+        renderCartDrawer();
+        notifyToast('Added "' + p.name + '" to Gift Bag');
+      };
+
+      window.changeCartQty = function (idx, delta) {
+        if (!state.cart[idx]) return;
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+        renderCartDrawer();
+      };
+
+      window.removeCartItem = function (idx) {
+        state.cart.splice(idx, 1);
+        renderCartDrawer();
+      };
+
+      window.applyPromoCode = function () {
+        var code = (document.getElementById('promoCodeInput').value || '').trim().toUpperCase();
+        var msg = document.getElementById('promoFeedbackMsg');
+        msg.classList.remove('hidden');
+        if (code === 'GIFT10') {
+          state.promoApplied = true;
+          msg.className = 'text-xs font-bold text-emerald-700';
+          msg.textContent = 'GIFT10 applied! 10% instant discount unlocked.';
+        } else {
+          state.promoApplied = false;
+          msg.className = 'text-xs font-bold text-red-600';
+          msg.textContent = 'Invalid promo code. Use GIFT10 for 10% off.';
+        }
+        renderCartDrawer();
+      };
+
+      function calculateBill() {
+        var subtotal = state.cart.reduce(function (s, i) { return s + (Number(i.price) || 0) * (Number(i.qty) || 1); }, 0);
+        var discount = state.promoApplied ? Math.round(subtotal * 0.10) : 0;
+        var net = Math.max(0, subtotal - discount);
+        var gst = Math.round(net * 0.05);
+        var shipping = (subtotal > 0 && subtotal < 1499) ? 99 : 0;
+        return { subtotal: subtotal, discount: discount, gst: gst, shipping: shipping, total: net + gst + shipping };
+      }
+
+      function renderCartDrawer() {
+        var totalUnits = state.cart.reduce(function (s, i) { return s + i.qty; }, 0);
+        document.getElementById('headerCartBadge').textContent = String(totalUnits);
+        document.getElementById('drawerItemCount').textContent = totalUnits + (totalUnits === 1 ? ' item' : ' items');
+
+        var list = document.getElementById('cartItemsList');
+        var footer = document.getElementById('cartSummaryFooter');
+
+        if (!state.cart.length) {
+          footer.classList.add('hidden');
+          list.innerHTML =
+            '<div class="text-center py-16 px-4 text-stone-500">' +
+              '<div class="text-4xl mb-2">&#127873;</div>' +
+              '<h4 class="font-serif text-2xl font-bold text-espresso">Your Gift Bag is Empty</h4>' +
+              '<p class="text-xs mt-1 mb-5">Explore our photo hampers and luxury curated trunks.</p>' +
+              '<button type="button" onclick="toggleCartDrawer(false)" class="px-5 py-2.5 rounded-xl bg-espresso text-white text-xs font-bold">Browse Hampers</button>' +
+            '</div>';
+          return;
+        }
+
+        footer.classList.remove('hidden');
+        list.innerHTML = state.cart.map(function (item, idx) {
+          var thumbSrc = item.customPhoto || item.image;
+          return (
+            '<div class="bg-white rounded-2xl p-3 border border-[#E5DDD0] flex items-center gap-3">' +
+              '<div class="relative shrink-0">' +
+                '<img src="' + escAttr(thumbSrc) + '" onerror="this.src=\'https://placehold.co/120x120/5C1A24/E6C88B?text=Gift\'" alt="' + escAttr(item.name) + '" class="w-16 h-16 rounded-xl object-cover border border-[#E5DDD0]" />' +
+                (item.customPhoto ? '<span class="absolute -bottom-1 -right-1 bg-maroon text-gold-light text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">Photo</span>' : '') +
+              '</div>' +
+              '<div class="flex-1 min-w-0">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<strong class="text-xs sm:text-sm text-espresso leading-snug">' + esc(item.name) + '</strong>' +
+                  '<button type="button" onclick="removeCartItem(' + idx + ')" class="text-[11px] font-bold text-red-600 hover:underline">Remove</button>' +
+                '</div>' +
+                '<p class="text-[11px] text-stone-500 truncate mt-0.5 mb-2">' + esc(item.desc) + '</p>' +
+                '<div class="flex items-center justify-between">' +
+                  '<strong class="text-sm text-maroon">' + formatINR(item.price * item.qty) + '</strong>' +
+                  '<div class="inline-flex items-center gap-2.5 bg-ivory border border-[#DFD5C5] rounded-lg px-2.5 py-0.5 text-xs font-bold">' +
+                    '<button type="button" onclick="changeCartQty(' + idx + ', -1)">-</button>' +
+                    '<span>' + item.qty + '</span>' +
+                    '<button type="button" onclick="changeCartQty(' + idx + ', 1)">+</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        var bill = calculateBill();
+        document.getElementById('billSubtotal').textContent = formatINR(bill.subtotal);
+        var dRow = document.getElementById('billDiscountRow');
+        if (state.promoApplied && bill.discount > 0) {
+          dRow.classList.remove('hidden');
+          document.getElementById('billDiscount').textContent = '-' + formatINR(bill.discount);
+        } else {
+          dRow.classList.add('hidden');
+        }
+        document.getElementById('billGst').textContent = formatINR(bill.gst);
+        document.getElementById('billShipping').textContent = bill.shipping === 0 ? 'FREE' : formatINR(bill.shipping);
+        document.getElementById('billGrandTotal').textContent = formatINR(bill.total);
+      }
+
+      window.toggleCartDrawer = function (open) {
+        var drawer = document.getElementById('cartDrawer');
+        var overlay = document.getElementById('cartOverlay');
+        if (open) {
+          drawer.classList.remove('translate-x-full');
+          overlay.classList.remove('hidden');
+        } else {
+          drawer.classList.add('translate-x-full');
+          overlay.classList.add('hidden');
+        }
+      };
+
+      window.openCheckoutModal = function () {
+        if (!state.cart.length) return;
+        toggleCartDrawer(false);
+        var bill = calculateBill();
+        document.getElementById('chkPayAmount').textContent = formatINR(bill.total);
+        document.getElementById('chkMerchantName').textContent = state.config.merchantName || 'Uphaar & Co.';
+        document.getElementById('chkUpiId').textContent = state.config.upiId || 'uphaar@upi';
+        renderCheckoutQr(document.getElementById('chkQrBox'), bill.total);
+
+        document.getElementById('checkoutStepForm').classList.remove('hidden');
+        document.getElementById('checkoutStepPending').classList.add('hidden');
+
+        var modal = document.getElementById('checkoutModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      };
+
+      window.copyUpiId = function () {
+        var upi = state.config.upiId || 'uphaar@upi';
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = upi;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) {}
+        notifyToast('Copied UPI ID: ' + upi);
+      };
+
+      window.submitCustomerOrder = function (e) {
+        if (e) e.preventDefault();
+        var name = document.getElementById('chkName').value.trim();
+        var phone = document.getElementById('chkPhone').value.trim();
+        var address = document.getElementById('chkAddress').value.trim();
+        var utr = document.getElementById('chkUtr').value.trim();
+        var bill = calculateBill();
+        var orderId = 'UPH' + Math.floor(1000 + Math.random() * 9000);
+
+        var clonedItems = state.cart.map(function (c) {
+          return {
+            name: c.name,
+            qty: c.qty,
+            price: c.price,
+            customPhoto: c.customPhoto || '',
+            customCaption: c.customCaption || '',
+            frameFinish: c.frameFinish || '',
+            occasion: c.occasion || ''
+          };
+        });
+
+        var newOrder = {
+          orderId: orderId,
+          createdAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+          customerName: name,
+          phone: phone,
+          address: address,
+          utr: utr,
+          total: bill.total,
+          status: 'Payment Verification Pending',
+          deliveryStage: 'Order Confirmed & Packed',
+          courierName: '',
+          trackingId: '',
+          trackingNote: 'Awaiting payment verification by our team.',
+          items: clonedItems
+        };
+
+        state.orders.unshift(newOrder);
+        state.lastOrderId = orderId;
+        persistAll();
+        syncOrderToCloud(newOrder);
+        updateHeaderOrderBadge();
+
+        document.getElementById('pendingOrderBadge').textContent = 'ORDER #' + orderId + ' • PENDING VERIFICATION';
+        document.getElementById('pendingReceiptBox').innerHTML =
+          '<div><strong>Order ID:</strong> #' + esc(orderId) + '</div>' +
+          '<div><strong>Customer:</strong> ' + esc(name) + ' (' + esc(phone) + ')</div>' +
+          '<div><strong>Submitted UTR:</strong> <span class="font-mono font-bold">' + esc(utr) + '</span></div>' +
+          '<div><strong>Total Paid:</strong> ' + formatINR(bill.total) + '</div>' +
+          '<div><strong>Status:</strong> <span class="text-amber-700 font-extrabold">Payment Verification Pending</span></div>';
+
+        document.getElementById('checkoutStepForm').classList.add('hidden');
+        document.getElementById('checkoutStepPending').classList.remove('hidden');
+      };
+
+      window.openTrackAfterOrder = function () {
+        var id = state.lastOrderId;
+        finishCheckoutAndReset();
+        openTrackOrderModal(id);
+      };
+
+      window.finishCheckoutAndReset = function () {
+        state.cart = [];
+        state.promoApplied = false;
+        document.getElementById('orderCheckoutForm').reset();
+        document.getElementById('promoCodeInput').value = '';
+        document.getElementById('promoFeedbackMsg').classList.add('hidden');
+        renderCartDrawer();
+        closeModal('checkoutModal');
+      };
+
+      window.openTrackOrderModal = function (prefillId) {
+        var inp = document.getElementById('trackSearchInput');
+        if (inp && typeof prefillId === 'string') inp.value = prefillId;
+        renderCustomerTracker(inp ? inp.value : '');
+        var modal = document.getElementById('trackOrderModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      };
+
+      window.renderCustomerTracker = function (query) {
+        var container = document.getElementById('trackerOrdersContainer');
+        if (!container) return;
+        var q = (query || '').replace('#', '').trim().toLowerCase();
+
+        var matches = !q ? state.orders : state.orders.filter(function (o) {
+          return o.orderId.toLowerCase().indexOf(q) !== -1 ||
+                 o.phone.indexOf(q) !== -1 ||
+                 o.utr.toLowerCase().indexOf(q) !== -1;
+        });
+
+        if (!matches.length) {
+          container.innerHTML = '<div class="text-center py-8 px-4 bg-ivory rounded-2xl border border-[#E5DDD0] text-xs text-stone-500">No orders found matching your search. Enter your Order ID or 10-digit Mobile Number.</div>';
+          return;
+        }
+
+        container.innerHTML = matches.map(function (o) {
+          var isApproved = o.status === 'Order Successful';
+          var isRejected = o.status === 'Payment Rejected - Re-verify';
+          var itemNames = (o.items || []).map(function (i) {
+            return i.name + ' x' + i.qty + (i.customPhoto ? ' (Photo Included)' : '');
+          }).join(', ');
+
+          var timelineHtml = '';
+          if (isApproved) {
+            var currentIdx = DELIVERY_STAGES.indexOf(o.deliveryStage || 'Order Confirmed & Packed');
+            if (currentIdx === -1) currentIdx = 0;
+
+            var stepsHtml = DELIVERY_STAGES.map(function (st, stepIdx) {
+              var done = stepIdx <= currentIdx;
+              return (
+                '<div class="flex-1 text-center">' +
+                  '<div class="w-7 h-7 mx-auto rounded-full flex items-center justify-center text-xs font-extrabold ' +
+                    (done ? 'bg-emerald-600 text-white shadow-xs' : 'bg-stone-200 text-stone-500') + '">' +
+                    (done ? '&#10003;' : (stepIdx + 1)) +
+                  '</div>' +
+                  '<div class="text-[10px] font-bold mt-1.5 leading-tight ' + (done ? 'text-emerald-800' : 'text-stone-400') + '">' + esc(st) + '</div>' +
+                '</div>'
+              );
+            }).join('');
+
+            timelineHtml =
+              '<div class="bg-white rounded-2xl p-3.5 border border-emerald-200 space-y-3">' +
+                '<div class="flex items-center justify-between text-[11px] font-extrabold text-emerald-800">' +
+                  '<span>&#128666; Live Delivery Progress</span>' +
+                  '<span>' + esc(o.deliveryStage || 'Order Confirmed & Packed') + '</span>' +
+                '</div>' +
+                '<div class="grid grid-cols-4 gap-1.5">' + stepsHtml + '</div>' +
+                ((o.courierName || o.trackingId)
+                  ? '<div class="pt-2 border-t border-emerald-100 text-xs text-stone-700 flex flex-wrap gap-3">' +
+                      (o.courierName ? '<span><strong>Courier:</strong> ' + esc(o.courierName) + '</span>' : '') +
+                      (o.trackingId ? '<span><strong>AWB / Tracking ID:</strong> <span class="font-mono font-bold text-maroon">' + esc(o.trackingId) + '</span></span>' : '') +
+                    '</div>'
+                  : '') +
+                (o.trackingNote ? '<p class="text-xs text-emerald-700 bg-emerald-50 px-3 py-2 rounded-xl font-medium">' + esc(o.trackingNote) + '</p>' : '') +
+              '</div>';
+          }
+
+          return (
+            '<div class="' + (isApproved ? 'bg-emerald-50/70 border-2 border-emerald-400' : (isRejected ? 'bg-red-50/60 border border-red-300' : 'bg-ivory border border-amber-300')) + ' rounded-2xl p-4 space-y-3">' +
+              '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                '<strong class="text-maroon text-sm sm:text-base">#' + esc(o.orderId) + ' <span class="text-[11px] font-normal text-stone-500">(' + esc(o.createdAt) + ')</span></strong>' +
+                '<span class="px-3 py-1 rounded-full text-[11px] font-extrabold ' +
+                  (isApproved ? 'bg-emerald-600 text-white' : (isRejected ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800')) + '">' +
+                  (isApproved ? '&#10003; Order Successful' : esc(o.status)) +
+                '</span>' +
+              '</div>' +
+
+              '<div class="text-xs text-stone-700"><strong>Items:</strong> ' + esc(itemNames) + '</div>' +
+              '<div class="text-xs text-stone-600"><strong>UTR:</strong> <span class="font-mono">' + esc(o.utr) + '</span> &bull; <strong>Amount:</strong> <strong class="text-maroon">' + formatINR(o.total) + '</strong></div>' +
+
+              (isApproved
+                ? timelineHtml
+                : '<p class="text-xs font-semibold ' + (isRejected ? 'text-red-700' : 'text-amber-700') + '">' +
+                    (isRejected
+                      ? 'Your UTR could not be verified. Please contact our WhatsApp Support card below with your payment screenshot.'
+                      : 'Payment verification is pending. Once approved by our team, status will turn into Order Successful with live courier tracking.') +
+                  '</p>') +
+            '</div>'
+          );
+        }).join('');
+      };
+
+      function updateHeaderOrderBadge() {
+        var badge = document.getElementById('headerOrderCountBadge');
+        if (badge) badge.textContent = String(state.orders.length);
+      }
+
+      // Modal & Toast Helpers
+      window.closeModal = function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      };
+
+      window.backdropClose = function (e, id) {
+        if (e && e.target && e.target.id === id) closeModal(id);
+      };
+
+      var toastTimer = null;
+      function notifyToast(text) {
+        var el = document.getElementById('toastBanner');
+        if (!el) return;
+        el.textContent = text;
+        el.classList.remove('opacity-0', 'pointer-events-none');
+        el.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('opacity-0', 'pointer-events-none');
+          el.classList.remove('opacity-100');
+        }, 2600);
+      }
+
+      // Boot Storefront & Optional Cloud Sync
+      renderAllStoreViews();
+      renderCartDrawer();
+      updateHeaderOrderBadge();
+      initFirebaseIfConfigured();
+      handleHashRoute();
+    })();
+  </script>
+</body>
+</html>
